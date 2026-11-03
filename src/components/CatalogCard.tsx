@@ -2,42 +2,44 @@
 
 import { useState, useId } from "react";
 import { motion } from "framer-motion";
-import { Check, MessageCircle, Sparkles } from "lucide-react";
+import { Check, Plus, Minus, ShoppingBag, Sparkles } from "lucide-react";
 import { CatalogLine, KitOption } from "@/types/catalog";
-import { BRAND_INFO } from "@/data/catalogLines";
 
 interface CatalogCardProps {
   line: CatalogLine;
-  selectedKit: KitOption;
-  onSelectKit: (kit: KitOption) => void;
+  getQuantity: (kitId: string) => number;
+  onAddKit: (line: CatalogLine, kit: KitOption) => void;
+  onRemoveKit: (kitId: string) => void;
 }
 
 export function CatalogCard({
   line,
-  selectedKit,
-  onSelectKit,
+  getQuantity,
+  onAddKit,
+  onRemoveKit,
 }: CatalogCardProps) {
   const [bannerSrc, setBannerSrc] = useState<string>(line.bannerImage);
+  const [activePreviewKit, setActivePreviewKit] = useState<KitOption>(
+    line.kits[0]
+  );
   const uniqueId = useId();
   const curvePathId = `ingredient-arc-${line.id}-${uniqueId.replace(/:/g, "")}`;
 
-  // Pre-filled commercial WhatsApp message based on active selection
-  const whatsappMessage = `¡Hola! Quiero pedir el Kit de ${line.ingredientName} - ${selectedKit.label} (${selectedKit.size}) de $${selectedKit.price}`;
-  const whatsappUrl = `https://wa.me/${BRAND_INFO.whatsappNumber}?text=${encodeURIComponent(
-    whatsappMessage
-  )}`;
+  const totalInLine = line.kits.reduce(
+    (sum, k) => sum + getQuantity(k.id),
+    0
+  );
 
   return (
     <motion.article
-      key={line.id}
-      id={`panel-${line.id}`}
-      role="tabpanel"
-      aria-labelledby={`tab-${line.id}`}
       initial={{ opacity: 0, y: 14, scale: 0.99 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
-      exit={{ opacity: 0, y: -10, scale: 0.99 }}
       transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-      className="relative w-full rounded-3xl bg-[#F4E9DF] text-[#23170E] shadow-[0_28px_65px_-15px_rgba(0,0,0,0.85)] border border-[#E6D7C8] overflow-hidden p-3.5 sm:p-6"
+      className={`relative w-full rounded-3xl bg-[#F4E9DF] text-[#23170E] shadow-[0_28px_65px_-15px_rgba(0,0,0,0.85)] overflow-hidden p-3.5 sm:p-5 transition-all ${
+        totalInLine > 0
+          ? "ring-2 ring-amber-500 border border-amber-400"
+          : "border border-[#E6D7C8]"
+      }`}
     >
       {/* Subtle Top Luxury Badge */}
       <div className="flex items-center justify-between gap-2 mb-2.5 px-0.5">
@@ -45,9 +47,16 @@ export function CatalogCard({
           <Sparkles className="w-3.5 h-3.5 text-amber-700 shrink-0" />
           {line.benefitBadge}
         </span>
-        <span className="text-[10.5px] sm:text-[11px] font-medium text-[#7A593E]">
-          Toque un kit para elegir
-        </span>
+        {totalInLine > 0 ? (
+          <span className="inline-flex items-center gap-1 rounded-full bg-[#3A2210] text-amber-300 px-2.5 py-0.5 text-[10.5px] font-bold">
+            <Check className="w-3 h-3 stroke-[3]" />
+            {totalInLine} en tu pedido
+          </span>
+        ) : (
+          <span className="text-[10.5px] sm:text-[11px] font-medium text-[#7A593E]">
+            Toca un kit para añadir
+          </span>
+        )}
       </div>
 
       {/* Top High-Res Ingredient Header Photo (h-36 object-cover full width) */}
@@ -75,27 +84,36 @@ export function CatalogCard({
       </div>
 
       {/* Internal Split Layout (2 Columns on both 375px Mobile and Desktop) */}
-      <div className="mt-3.5 grid grid-cols-12 gap-1.5 sm:gap-4 items-center">
-        {/* LEFT COLUMN: Interactive Kit Options ("Producto 1" & "Producto 2") */}
+      <div className="mt-3.5 grid grid-cols-12 gap-1.5 sm:gap-3 items-center">
+        {/* LEFT COLUMN: Interactive Kit Options ("Producto 1" & "Producto 2") with Cart Controls */}
         <div
-          role="radiogroup"
           aria-label={`Opciones de Kit de ${line.ingredientName}`}
           className="col-span-7 flex flex-col gap-2.5"
         >
           {line.kits.map((kit) => {
-            const isSelected = kit.id === selectedKit.id;
+            const qty = getQuantity(kit.id);
+            const isSelected = qty > 0;
 
             return (
-              <button
+              <div
                 key={kit.id}
-                type="button"
-                role="radio"
-                aria-checked={isSelected}
-                onClick={() => onSelectKit(kit)}
-                className={`group relative w-full text-left rounded-2xl p-2 sm:p-3.5 transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5A381E] ${
+                onClick={() => {
+                  setActivePreviewKit(kit);
+                  onAddKit(line, kit);
+                }}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    setActivePreviewKit(kit);
+                    onAddKit(line, kit);
+                  }
+                }}
+                className={`group relative w-full text-left rounded-2xl p-2 sm:p-3 transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5A381E] ${
                   isSelected
-                    ? "bg-white/70 border border-[#8C5828]/60 shadow-[0_8px_22px_-6px_rgba(58,34,16,0.18)]"
-                    : "bg-transparent border border-transparent hover:bg-white/35 hover:border-[#D5C0AA]"
+                    ? "bg-white/85 border border-[#8C5828] shadow-[0_8px_22px_-6px_rgba(58,34,16,0.22)]"
+                    : "bg-white/35 border border-transparent hover:bg-white/60 hover:border-[#D5C0AA]"
                 }`}
               >
                 {/* Header Row: Product Title + Connecting White Line + Floating White Price Bubble */}
@@ -103,15 +121,19 @@ export function CatalogCard({
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-1.5">
                       <span
-                        className={`inline-flex items-center justify-center w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full border transition-colors shrink-0 ${
+                        className={`inline-flex items-center justify-center w-4 h-4 rounded-full border transition-colors shrink-0 ${
                           isSelected
-                            ? "bg-[#3A2210] border-[#3A2210] text-white"
-                            : "border-[#8C5828]/50 bg-white/60 text-transparent"
+                            ? "bg-[#3A2210] border-[#3A2210] text-amber-300"
+                            : "border-[#8C5828]/50 bg-white/70 text-[#3A2210]"
                         }`}
                       >
-                        <Check className="w-2.5 h-2.5 stroke-[3]" />
+                        {isSelected ? (
+                          <Check className="w-2.5 h-2.5 stroke-[3]" />
+                        ) : (
+                          <Plus className="w-2.5 h-2.5 stroke-[2.5]" />
+                        )}
                       </span>
-                      <h4 className="font-serif font-bold text-[18px] sm:text-[22px] leading-none text-[#1A110B] tracking-tight">
+                      <h4 className="font-serif font-bold text-[18px] sm:text-[21px] leading-none text-[#1A110B] tracking-tight">
                         {kit.label}
                       </h4>
                     </div>
@@ -119,7 +141,7 @@ export function CatalogCard({
                     <div
                       aria-hidden="true"
                       className={`mt-1.5 h-[2px] w-full rounded-full transition-colors ${
-                        isSelected ? "bg-[#8C5828]/50" : "bg-white/95"
+                        isSelected ? "bg-[#8C5828]/60" : "bg-white/95"
                       }`}
                     />
                   </div>
@@ -128,7 +150,7 @@ export function CatalogCard({
                   <div
                     className={`shrink-0 rounded-full w-10 h-10 sm:w-11 sm:h-11 flex items-center justify-center font-sans font-bold text-[13px] sm:text-[14px] shadow-md transition-all duration-300 ${
                       isSelected
-                        ? "bg-[#3A2210] text-[#F4E9DF] ring-2 ring-amber-500/40 scale-105"
+                        ? "bg-[#3A2210] text-amber-300 ring-2 ring-amber-500/40 scale-105"
                         : "bg-white text-[#23170E] group-hover:scale-105"
                     }`}
                   >
@@ -137,31 +159,71 @@ export function CatalogCard({
                 </div>
 
                 {/* Size Subtitle (500ML / 900ML) */}
-                <div className="mt-1 flex items-center gap-2">
+                <div className="mt-1 flex items-center gap-1.5">
                   <span className="font-sans text-[11px] sm:text-xs font-bold tracking-wider uppercase text-[#4A301D]">
                     {kit.size}
                   </span>
                   {kit.badge ? (
-                    <span className="hidden sm:inline-block text-[10px] font-medium px-2 py-0.5 rounded-full bg-amber-900/10 text-[#6B4423]">
+                    <span className="hidden sm:inline-block text-[9.5px] font-medium px-1.5 py-0.5 rounded-full bg-amber-900/10 text-[#6B4423]">
                       {kit.badge}
                     </span>
                   ) : null}
                 </div>
 
                 {/* Exact Kit Items List */}
-                <ul className="mt-1 space-y-0.5 text-[11px] sm:text-[13px] leading-[1.3] text-[#2F2015] font-medium">
+                <ul className="mt-1 space-y-0.5 text-[11px] sm:text-[12.5px] leading-[1.3] text-[#2F2015] font-medium">
                   {kit.items.map((item, idx) => (
                     <li key={idx}>{item}</li>
                   ))}
                 </ul>
-              </button>
+
+                {/* Interactive Add / Quantity Stepper inside each Kit Option */}
+                <div className="mt-2 pt-1.5 border-t border-[#E6D7C8]/80 flex items-center justify-between gap-1">
+                  {isSelected ? (
+                    <div
+                      onClick={(e) => e.stopPropagation()}
+                      className="w-full flex items-center justify-between rounded-xl bg-[#3A2210] text-white px-2.5 py-1"
+                    >
+                      <span className="text-[10px] font-semibold text-amber-200">
+                        En bolsa ({qty})
+                      </span>
+                      <div className="flex items-center gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => onRemoveKit(kit.id)}
+                          aria-label={`Quitar ${kit.label} de ${line.ingredientName}`}
+                          className="w-5 h-5 rounded-full bg-white/15 hover:bg-white/30 flex items-center justify-center cursor-pointer"
+                        >
+                          <Minus className="w-3 h-3" />
+                        </button>
+                        <span className="text-xs font-bold text-amber-300 min-w-[14px] text-center">
+                          {qty}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => onAddKit(line, kit)}
+                          aria-label={`Sumar ${kit.label} de ${line.ingredientName}`}
+                          className="w-5 h-5 rounded-full bg-amber-500 hover:bg-amber-400 text-[#1A110B] flex items-center justify-center cursor-pointer"
+                        >
+                          <Plus className="w-3 h-3 stroke-[2.5]" />
+                        </button>
+                      </div>
+                    </div>
+                  ) : (
+                    <span className="inline-flex items-center gap-1 text-[10.5px] font-bold text-[#6B4423] group-hover:text-[#3A2210]">
+                      <ShoppingBag className="w-3 h-3" />+ Añadir {kit.size} ($
+                      {kit.price})
+                    </span>
+                  )}
+                </div>
+              </div>
             );
           })}
         </div>
 
         {/* RIGHT COLUMN: Concentric SVG Arc + Decorative Sand Circle + Bottles PNG (Zero Overlap at 375px) */}
         <div className="col-span-5 flex flex-col items-center justify-center relative select-none">
-          <div className="relative w-full max-w-[160px] sm:max-w-[215px] aspect-[220/235] flex items-center justify-center">
+          <div className="relative w-full max-w-[160px] sm:max-w-[205px] aspect-[220/235] flex items-center justify-center">
             {/* Unified SVG Coordinate System: Decorative Circle (r=74) & Concentric Text Arc (R=80) */}
             <svg
               viewBox="0 0 220 235"
@@ -175,9 +237,18 @@ export function CatalogCard({
                   d="M 30,132 A 80,80 0 0,1 190,132"
                   fill="none"
                 />
-                <radialGradient id={`sandGlow-${line.id}`} cx="50%" cy="40%" r="60%">
+                <radialGradient
+                  id={`sandGlow-${line.id}`}
+                  cx="50%"
+                  cy="40%"
+                  r="60%"
+                >
                   <stop offset="0%" stopColor="#F4E9DF" stopOpacity="0.45" />
-                  <stop offset="100%" stopColor={line.circleBgColor} stopOpacity="1" />
+                  <stop
+                    offset="100%"
+                    stopColor={line.circleBgColor}
+                    stopOpacity="1"
+                  />
                 </radialGradient>
               </defs>
 
@@ -216,7 +287,7 @@ export function CatalogCard({
             {/* Product Bottles Transparent PNG positioned over the SVG Circle (cy=132/235) */}
             <div className="relative z-20 mt-[14%] w-[76%] flex items-center justify-center">
               <motion.img
-                key={`${line.id}-${selectedKit.id}`}
+                key={`${line.id}-${activePreviewKit.id}`}
                 initial={{ scale: 0.94, y: 3 }}
                 animate={{ scale: 1, y: 0 }}
                 transition={{ duration: 0.35, ease: "easeOut" }}
@@ -229,40 +300,11 @@ export function CatalogCard({
             </div>
 
             {/* Active Size Pill Floating at Bottom of Circle */}
-            <span className="absolute bottom-1 z-30 rounded-full bg-[#3A2210] text-amber-100 border border-amber-400/40 px-2.5 py-0.5 text-[9.5px] sm:text-[11px] font-semibold tracking-wider uppercase shadow-md whitespace-nowrap">
-              {selectedKit.label} • {selectedKit.size}
+            <span className="absolute bottom-1 z-30 rounded-full bg-[#3A2210] text-amber-100 border border-amber-400/40 px-2.5 py-0.5 text-[9.5px] sm:text-[10.5px] font-semibold tracking-wider uppercase shadow-md whitespace-nowrap">
+              {line.emoji} {line.ingredientName}
             </span>
           </div>
         </div>
-      </div>
-
-      {/* Commercial Footer Button inside the Card */}
-      <div className="mt-4 pt-3.5 border-t border-[#E4D4C4] flex flex-col sm:flex-row items-center justify-between gap-3">
-        <div className="text-center sm:text-left">
-          <p className="text-[10.5px] uppercase tracking-wider font-semibold text-[#7A593E]">
-            Selección activa en catálogo
-          </p>
-          <p className="text-sm font-serif font-bold text-[#23170E]">
-            Kit de {line.ingredientName} — {selectedKit.label} (
-            {selectedKit.size}) •{" "}
-            <span className="text-[#8C5828] font-sans font-extrabold">
-              ${selectedKit.price} USD
-            </span>
-          </p>
-        </div>
-
-        <a
-          href={whatsappUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-[#3A2210] hover:bg-[#261509] text-white font-sans font-semibold text-xs sm:text-sm px-5 py-3 shadow-[0_10px_25px_-5px_rgba(58,34,16,0.55)] border border-[#5A381E] transition-all duration-300 hover:scale-[1.02] active:scale-[0.99]"
-        >
-          <MessageCircle className="w-4 h-4 text-amber-300 shrink-0" />
-          <span>Pedir este Kit por WhatsApp</span>
-          <span className="rounded-full bg-amber-400/20 border border-amber-300/30 px-2 py-0.5 text-xs font-bold text-amber-200">
-            ${selectedKit.price}
-          </span>
-        </a>
       </div>
     </motion.article>
   );

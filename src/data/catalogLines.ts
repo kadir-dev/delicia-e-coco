@@ -1,4 +1,9 @@
-import { CatalogLine, BrandInfo } from "@/types/catalog";
+import {
+  CatalogLine,
+  BrandInfo,
+  StoreProduct,
+  StoreCategory,
+} from "@/types/catalog";
 
 export const BRAND_INFO: BrandInfo = {
   name: "HATOR",
@@ -6,8 +11,9 @@ export const BRAND_INFO: BrandInfo = {
   slogan: "Sé una Diosa de tu belleza natural",
   whatsappNumber: "573000000000", // Reemplazar con el número real de la marca (código de país + número)
   whatsappDefaultMessage:
-    "¡Hola HATOR / Delicia E Coco! 🌿 Me gustaría recibir asesoría personalizada sobre sus kits capilares naturales.",
+    "¡Hola HATOR / Delicia E Coco! 🌿 Me gustaría recibir asesoría personalizada sobre sus productos capilares naturales.",
   tiktokUrl: "https://www.tiktok.com/@deliciaecoco",
+  instagramUrl: "https://www.instagram.com/deliciaecoco",
   websiteUrl: "#historia-marca",
   avatarUrl: "/images/hator-avatar.jpg",
   storyTitle: "El Ritual de las Diosas Egipcias y el Trópico",
@@ -31,6 +37,14 @@ export const BRAND_INFO: BrandInfo = {
     },
   ],
 };
+
+export const STORE_CATEGORIES: StoreCategory[] = [
+  "Todos",
+  "Kits 500ML",
+  "Kits 900ML",
+  "Individuales",
+  "Tarjetas por Línea",
+];
 
 /**
  * ESCALABILIDAD DEL CATÁLOGO:
@@ -204,6 +218,232 @@ export const catalogLines: CatalogLine[] = [
           "Tónico acelerador 500ml",
         ],
       },
+    ],
+  },
+];
+
+/**
+ * PRODUCTOS DEL CATÁLOGO DE COMPRAS (Estilo Tienda E-Commerce como tembleques-anita)
+ * Se muestran todos juntos en grilla para que la clienta agregue múltiples productos al carrito.
+ */
+export const storeProducts: StoreProduct[] = [
+  {
+    id: "almendra-500",
+    name: "Kit Almendra — Producto 1",
+    subtitle: "500ML • Nutrición Profunda",
+    category: "Kits 500ML",
+    ingredientLine: "Almendra",
+    emoji: "🌰",
+    price: 30,
+    image: "/images/almendra-kit-circle.png",
+    bannerImage: "/images/almonds-banner.jpg",
+    badge: "Más Popular",
+    items: [
+      "Shampoo 500ml",
+      "Acondicionador 500ml",
+      "Tratamiento capilar 600g",
+      "Tónico acelerador 500ml",
+    ],
+  },
+  {
+    id: "almendra-900",
+    name: "Kit Almendra — Producto 2",
+    subtitle: "900ML • Tamaño Familiar",
+    category: "Kits 900ML",
+    ingredientLine: "Almendra",
+    emoji: "🌰",
+    price: 40,
+    image: "/images/almendra-kit-circle.png",
+    bannerImage: "/images/almonds-banner.jpg",
+    badge: "Tamaño Familiar",
+    items: [
+      "Shampoo 900ml",
+      "Acondicionador 900ml",
+      "Tratamiento capilar 600g",
+      "Tónico acelerador 500ml",
+    ],
+  },
+  {
+    id: "coco-500",
+    name: "Kit Coco — Producto 1",
+    subtitle: "500ML • Hidratación & Brillo",
+    category: "Kits 500ML",
+    ingredientLine: "Coco",
+    emoji: "🥥",
+    price: 30,
+    image: "/images/almendra-kit-circle.png",
+    bannerImage:
+      "https://images.unsplash.com/photo-1546548970-71785318a17b?auto=format&fit=crop&w=800&q=80",
+    badge: "Best Seller",
+    items: [
+      "Shampoo 500ml",
+      "Acondicionador 500ml",
+      "Tratamiento capilar 600g",
+      "Tónico acelerador 500ml",
+    ],
+  },
+  {
+    id: "coco-900",
+    name: "Kit Coco — Producto 2",
+    subtitle: "900ML • Hidratación Intensa",
+    category: "Kits 900ML",
+    ingredientLine: "Coco",
+    emoji: "🥥",
+    price: 40,
+    image: "/images/almendra-kit-circle.png",
+    bannerImage:
+      "https://images.unsplash.com/photo-1546548970-71785318a17b?auto=format&fit=crop&w=800&q=80",
+    badge: "Set Completo",
+    items: [
+      "Shampoo 900ml",
+      "Acondicionador 900ml",
+      "Tratamiento capilar 600g",
+      "Tónico acelerador 500ml",
+    ],
+  },
+  {
+    id: "romero-500",
+    name: "Kit Romero — Producto 1",
+    subtitle: "500ML • Anticaída & Crecimiento",
+    category: "Kits 500ML",
+    ingredientLine: "Romero",
+    emoji: "🌿",
+    price: 30,
+    image: "/images/almendra-kit-circle.png",
+    bannerImage:
+      "https://images.unsplash.com/photo-1515586000433-45406d8e6662?auto=format&fit=crop&w=800&q=80",
+    badge: "Más Popular",
+    items: [
+      "Shampoo 500ml",
+      "Acondicionador 500ml",
+      "Tratamiento capilar 600g",
+      "Tónico acelerador 500ml",
+    ],
+  },
+  {
+    id: "romero-900",
+    name: "Kit Romero — Producto 2",
+    subtitle: "900ML • Fuerza Folicular",
+    category: "Kits 900ML",
+    ingredientLine: "Romero",
+    emoji: "🌿",
+    price: 40,
+    image: "/images/almendra-kit-circle.png",
+    bannerImage:
+      "https://images.unsplash.com/photo-1515586000433-45406d8e6662?auto=format&fit=crop&w=800&q=80",
+    badge: "Tamaño Familiar",
+    items: [
+      "Shampoo 900ml",
+      "Acondicionador 900ml",
+      "Tratamiento capilar 600g",
+      "Tónico acelerador 500ml",
+    ],
+  },
+  {
+    id: "argan-500",
+    name: "Kit Argán — Producto 1",
+    subtitle: "500ML • Efecto Seda & Antifrizz",
+    category: "Kits 500ML",
+    ingredientLine: "Argán",
+    emoji: "✨",
+    price: 30,
+    image: "/images/almendra-kit-circle.png",
+    bannerImage:
+      "https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=800&q=80",
+    badge: "Exclusivo",
+    items: [
+      "Shampoo 500ml",
+      "Acondicionador 500ml",
+      "Tratamiento capilar 600g",
+      "Tónico acelerador 500ml",
+    ],
+  },
+  {
+    id: "argan-900",
+    name: "Kit Argán — Producto 2",
+    subtitle: "900ML • Sellado de Puntas",
+    category: "Kits 900ML",
+    ingredientLine: "Argán",
+    emoji: "✨",
+    price: 40,
+    image: "/images/almendra-kit-circle.png",
+    bannerImage:
+      "https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=800&q=80",
+    badge: "Set Completo",
+    items: [
+      "Shampoo 900ml",
+      "Acondicionador 900ml",
+      "Tratamiento capilar 600g",
+      "Tónico acelerador 500ml",
+    ],
+  },
+  {
+    id: "tratamiento-600g",
+    name: "Tratamiento Capilar Intensivo",
+    subtitle: "600G • Mascarilla Ultra Nutritiva",
+    category: "Individuales",
+    ingredientLine: "Almendra & Coco",
+    emoji: "🥥",
+    price: 12,
+    image: "/images/almendra-kit-circle.png",
+    bannerImage: "/images/almonds-banner.jpg",
+    badge: "Best Seller",
+    items: [
+      "Pote de 600g de nutrición profunda",
+      "Repara puntas abiertas y daño térmico",
+      "Prensado en frío 100% natural",
+    ],
+  },
+  {
+    id: "tonico-500ml",
+    name: "Tónico Acelerador Botánico",
+    subtitle: "500ML • Activador Folicular",
+    category: "Individuales",
+    ingredientLine: "Romero & Biotina",
+    emoji: "🌿",
+    price: 10,
+    image: "/images/almendra-kit-circle.png",
+    bannerImage:
+      "https://images.unsplash.com/photo-1515586000433-45406d8e6662?auto=format&fit=crop&w=800&q=80",
+    badge: "Nuevo",
+    items: [
+      "Gotero / Spray de 500ml",
+      "Detiene la caída y estimula el crecimiento",
+      "Sin alcohol ni residuos grasos",
+    ],
+  },
+  {
+    id: "duo-shampoo-acond-500",
+    name: "Dúo Shampoo + Acondicionador",
+    subtitle: "500ML c/u • Limpieza Sin Sal",
+    category: "Individuales",
+    ingredientLine: "Almendra",
+    emoji: "🌰",
+    price: 18,
+    image: "/images/almendra-kit-circle.png",
+    bannerImage: "/images/almonds-banner.jpg",
+    items: [
+      "Shampoo Botánico Sin Sal 500ml",
+      "Acondicionador Sellador Cuticular 500ml",
+      "Ideal para cabellos con keratina o tinte",
+    ],
+  },
+  {
+    id: "duo-shampoo-acond-900",
+    name: "Dúo Familiar Shampoo + Acond.",
+    subtitle: "900ML c/u • Rendimiento Extendido",
+    category: "Individuales",
+    ingredientLine: "Coco",
+    emoji: "🥥",
+    price: 24,
+    image: "/images/almendra-kit-circle.png",
+    bannerImage:
+      "https://images.unsplash.com/photo-1546548970-71785318a17b?auto=format&fit=crop&w=800&q=80",
+    badge: "Tamaño Familiar",
+    items: [
+      "Shampoo Botánico Sin Sal 900ml",
+      "Acondicionador Sellador Cuticular 900ml",
+      "Fórmula nutritiva de coco virgen",
     ],
   },
 ];

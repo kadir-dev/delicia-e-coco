@@ -22,6 +22,44 @@ export interface CatalogLine {
   kits: [KitOption, KitOption];
 }
 
+export type StoreCategory =
+  | "Todos"
+  | "Kits 500ML"
+  | "Kits 900ML"
+  | "Individuales"
+  | "Tarjetas por Línea";
+
+export type ProductBadge =
+  | "Más Popular"
+  | "Tamaño Familiar"
+  | "Best Seller"
+  | "Set Completo"
+  | "Nuevo"
+  | "Exclusivo";
+
+export interface StoreProduct {
+  id: string;
+  name: string;
+  subtitle: string;
+  category: "Kits 500ML" | "Kits 900ML" | "Individuales";
+  ingredientLine: string;
+  emoji: string;
+  price: number;
+  image: string;
+  bannerImage?: string;
+  badge?: ProductBadge;
+  items: string[];
+}
+
+export interface CartItem {
+  id: string;
+  name: string;
+  subtitle: string;
+  price: number;
+  image: string;
+  quantity: number;
+}
+
 export interface SelectedOrder {
   line: CatalogLine;
   kit: KitOption;
@@ -39,6 +77,7 @@ export interface BrandInfo {
   whatsappNumber: string;
   whatsappDefaultMessage: string;
   tiktokUrl: string;
+  instagramUrl: string;
   websiteUrl: string;
   avatarUrl: string;
   storyTitle: string;
