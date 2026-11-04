@@ -1,18 +1,13 @@
 "use client";
 
 import { useState, useRef, useCallback } from "react";
-import { AnimatePresence, motion } from "framer-motion";
 import {
-  BookOpen,
-  ChevronDown,
-  ChevronUp,
-  ExternalLink,
-  Globe,
-  Instagram,
-  MessageCircle,
-  Music2,
   ShoppingBag,
   Sparkles,
+  Instagram,
+  Music2,
+  MessageCircle,
+  Heart,
 } from "lucide-react";
 import {
   BRAND_INFO,
@@ -27,19 +22,29 @@ import {
   StoreCategory,
   StoreProduct,
 } from "@/types/catalog";
-import { BotanicalCornerLeaves } from "@/components/BotanicalCornerLeaves";
-import { ProfileHeader } from "@/components/ProfileHeader";
-import { ActionPillButton } from "@/components/ActionPillButton";
-import { CatalogCard } from "@/components/CatalogCard";
+import { NavbarCeremonia } from "@/components/NavbarCeremonia";
+import { HeroCeremonia } from "@/components/HeroCeremonia";
 import { StoreProductCard } from "@/components/StoreProductCard";
+import { CatalogCard } from "@/components/CatalogCard";
+import { HairQuizSection } from "@/components/HairQuizSection";
+import { RitualAndHeritageSection } from "@/components/RitualAndHeritageSection";
 import { StickyOrderBar } from "@/components/StickyOrderBar";
 import { BrandStoryDialog } from "@/components/BrandStoryDialog";
 
+const INGREDIENT_FILTERS = [
+  { id: "Todas", label: "Todas las Líneas", emoji: "✦" },
+  { id: "Coco", label: "Coco Virgen", emoji: "🥥" },
+  { id: "Almendra", label: "Almendra Dulce", emoji: "🌰" },
+  { id: "Romero", label: "Romero Botánico", emoji: "🌿" },
+  { id: "Argán", label: "Argán Dorado", emoji: "✨" },
+];
+
 export default function HomePage() {
-  const [isCatalogOpen, setIsCatalogOpen] = useState<boolean>(false);
   const [activeCategory, setActiveCategory] =
     useState<StoreCategory>("Todos");
+  const [activeIngredient, setActiveIngredient] = useState<string>("Todas");
   const [cart, setCart] = useState<Map<string, CartItem>>(new Map());
+  const [isCartDrawerOpen, setIsCartDrawerOpen] = useState<boolean>(false);
 
   const catalogSectionRef = useRef<HTMLElement | null>(null);
   const storyDialogRef = useRef<HTMLDialogElement | null>(null);
@@ -48,7 +53,7 @@ export default function HomePage() {
     BRAND_INFO.whatsappNumber
   }?text=${encodeURIComponent(BRAND_INFO.whatsappDefaultMessage)}`;
 
-  // Shopping Cart Handlers (tembleques-anita multi-product cart pattern)
+  // Shopping Bag Handlers
   const handleAddProduct = useCallback((product: StoreProduct) => {
     setCart((prev) => {
       const next = new Map(prev);
@@ -85,7 +90,7 @@ export default function HomePage() {
         } else {
           next.set(kit.id, {
             id: kit.id,
-            name: `Kit ${line.ingredientName} — ${kit.label}`,
+            name: `Kit ${line.ingredientName} — ${kit.size}`,
             subtitle: `${kit.size} • Línea ${line.ingredientName}`,
             price: kit.price,
             image: line.productRenderImage,
@@ -143,274 +148,316 @@ export default function HomePage() {
     0
   );
 
-  const handleToggleCatalog = () => {
-    const nextState = !isCatalogOpen;
-    setIsCatalogOpen(nextState);
-    if (nextState) {
-      setTimeout(() => {
-        catalogSectionRef.current?.scrollIntoView({
-          behavior: "smooth",
-          block: "start",
-        });
-      }, 120);
-    }
-  };
-
   const handleOpenCatalogFromDialog = () => {
-    setIsCatalogOpen(true);
-    setTimeout(() => {
-      catalogSectionRef.current?.scrollIntoView({
-        behavior: "smooth",
-        block: "start",
-      });
-    }, 150);
+    catalogSectionRef.current?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
   };
 
-  const filteredProducts =
-    activeCategory === "Todos" || activeCategory === "Tarjetas por Línea"
-      ? storeProducts
-      : storeProducts.filter((p) => p.category === activeCategory);
+  // Filter store products by Category AND Ingredient
+  const filteredProducts = storeProducts.filter((product) => {
+    const matchesCategory =
+      activeCategory === "Todos" ||
+      activeCategory === "Comparativa por Línea" ||
+      product.category === activeCategory;
 
-  const showProductGrid = activeCategory !== "Tarjetas por Línea";
-  const showEditorialCards =
-    activeCategory === "Todos" || activeCategory === "Tarjetas por Línea";
+    const matchesIngredient =
+      activeIngredient === "Todas" ||
+      product.ingredientLine
+        .toLowerCase()
+        .includes(activeIngredient.toLowerCase());
+
+    return matchesCategory && matchesIngredient;
+  });
+
+  const showProductGrid = activeCategory !== "Comparativa por Línea";
 
   return (
-    <div className="relative min-h-screen w-full bg-[#0D0A08] text-[#F4E9DF] flex flex-col items-center justify-start overflow-x-hidden pb-36">
-      {/* Warm Central Radial Glow & Luxury Atmosphere */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-0"
-        style={{
-          background:
-            "radial-gradient(circle at 50% 24%, rgba(120, 68, 28, 0.24) 0%, rgba(58, 34, 16, 0.12) 42%, rgba(13, 10, 8, 0.98) 78%)",
-        }}
+    <div className="min-h-screen w-full bg-[#FBF7F2] text-[#1E140E] flex flex-col">
+      {/* 1. CEREMONIA GLOBAL HEADER & ANNOUNCEMENT BAR */}
+      <NavbarCeremonia
+        totalCartItems={totalCartItems}
+        onOpenCartDrawer={() => setIsCartDrawerOpen(true)}
+        onOpenStoryModal={() => storyDialogRef.current?.showModal()}
       />
 
-      {/* Subtle Floating Botanical Leaves in Upper Corners */}
-      <BotanicalCornerLeaves />
+      <main className="flex-1">
+        {/* 2. CEREMONIA EDITORIAL HERO + MARQUEE */}
+        <HeroCeremonia
+          onAddProduct={handleAddProduct}
+          onOpenStoryModal={() => storyDialogRef.current?.showModal()}
+        />
 
-      {/* 1. LINK-IN-BIO COVER (Exact Reference Design) */}
-      <div className="relative z-20 w-full max-w-[480px] px-3.5 sm:px-6 pt-4">
-        <ProfileHeader />
-
-        <nav
-          aria-label="Enlaces principales de HATOR"
-          className="mt-3 flex flex-col gap-3.5"
+        {/* 3. MAIN E-COMMERCE SHOPPING COLLECTION ("LOS MÁS VENDIDOS & RITUALES") */}
+        <section
+          id="coleccion"
+          ref={catalogSectionRef}
+          aria-label="Colección de Productos Delicia E Coco"
+          className="py-14 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
         >
-          {/* Pill 1: WhatsApp */}
-          <ActionPillButton
-            title="WhatsApp"
-            subtitle="¡Contáctanos!"
-            href={directWhatsappUrl}
-            delay={0.25}
-            icon={<MessageCircle className="w-5 h-5" />}
-            rightIndicator={<ExternalLink className="w-4 h-4 opacity-70" />}
-          />
+          {/* Section Header + Category Filters */}
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+            <div>
+              <span className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.2em] text-[#B83B24] font-bold">
+                <ShoppingBag className="w-3.5 h-3.5" />
+                Tienda Oficial • Alta Botánica Capilar
+              </span>
+              <h2 className="mt-1 font-serif text-3xl sm:text-5xl font-semibold text-[#1E140E]">
+                Rituales &{" "}
+                <span className="italic font-normal text-[#B83B24]">
+                  Más Vendidos
+                </span>
+              </h2>
+              <p className="mt-1.5 text-sm sm:text-base text-[#5A4232] max-w-2xl">
+                Elige tu Kit Completo de 4 Pasos en presentación personal de{" "}
+                <strong>500ML ($30 USD)</strong>, tamaño familiar de{" "}
+                <strong>900ML ($40 USD)</strong> o productos individuales.
+              </p>
+            </div>
 
-          {/* Pill 2: TikTok */}
-          <ActionPillButton
-            title="TikTok"
-            subtitle="¡Síguenos!"
-            href={BRAND_INFO.tiktokUrl}
-            delay={0.31}
-            icon={<Music2 className="w-5 h-5" />}
-            rightIndicator={<ExternalLink className="w-4 h-4 opacity-70" />}
-          />
+            {/* Category Filter Tabs */}
+            <div
+              role="tablist"
+              aria-label="Filtrar por tipo de producto"
+              className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"
+            >
+              {STORE_CATEGORIES.map((category) => {
+                const isActive = activeCategory === category;
+                return (
+                  <button
+                    key={category}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => setActiveCategory(category)}
+                    className={`shrink-0 rounded-full px-4 py-2.5 text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+                      isActive
+                        ? "bg-[#1E140E] text-[#FBF7F2] shadow-md"
+                        : "bg-[#F3EAE0] text-[#5A4232] hover:bg-[#E5D5C3] hover:text-[#1E140E]"
+                    }`}
+                  >
+                    {category}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
 
-          {/* Pill 3: Instagram */}
-          <ActionPillButton
-            title="Instagram"
-            subtitle="¡Síguenos!"
-            href={BRAND_INFO.instagramUrl}
-            delay={0.37}
-            icon={<Instagram className="w-5 h-5" />}
-            rightIndicator={<ExternalLink className="w-4 h-4 opacity-70" />}
-          />
+          {/* Ingredient Filter Bar */}
+          {showProductGrid ? (
+            <div className="mb-8 flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 border-b border-[#E5D5C3]">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#85654E] mr-2 shrink-0">
+                Ingrediente:
+              </span>
+              {INGREDIENT_FILTERS.map((ing) => {
+                const active = activeIngredient === ing.id;
+                return (
+                  <button
+                    key={ing.id}
+                    type="button"
+                    onClick={() => setActiveIngredient(ing.id)}
+                    className={`shrink-0 inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold transition-all cursor-pointer ${
+                      active
+                        ? "bg-[#B83B24] text-white shadow-sm"
+                        : "bg-white border border-[#E5D5C3] text-[#5A4232] hover:border-[#B83B24]"
+                    }`}
+                  >
+                    <span>{ing.emoji}</span>
+                    <span>{ing.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+          ) : null}
 
-          {/* Pill 4: Página Web / Historia & Beneficios */}
-          <ActionPillButton
-            title="Página web"
-            subtitle="¡Información!"
-            onClick={() => storyDialogRef.current?.showModal()}
-            delay={0.43}
-            icon={<Globe className="w-5 h-5" />}
-            rightIndicator={<Sparkles className="w-4 h-4 opacity-80" />}
-          />
+          {/* Product Grid */}
+          {showProductGrid ? (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+              {filteredProducts.map((product) => (
+                <StoreProductCard
+                  key={product.id}
+                  product={product}
+                  quantity={getQuantity(product.id)}
+                  onAdd={handleAddProduct}
+                  onRemove={handleDecrementItem}
+                />
+              ))}
+            </div>
+          ) : null}
 
-          {/* Pill 5: Catálogo de Compras Interactivo */}
-          <ActionPillButton
-            title="Catálogo"
-            subtitle={
-              totalCartItems > 0
-                ? `¡Info Precios! (${totalCartItems} en tu pedido)`
-                : "¡Info Precios!"
-            }
-            onClick={handleToggleCatalog}
-            isActive={isCatalogOpen}
-            delay={0.49}
-            icon={<BookOpen className="w-5 h-5" />}
-            rightIndicator={
-              isCatalogOpen ? (
-                <ChevronUp className="w-5 h-5 text-amber-300" />
-              ) : (
-                <ChevronDown className="w-5 h-5" />
-              )
-            }
-          />
-        </nav>
-      </div>
+          {/* 4. SIDE-BY-SIDE BOTANICAL LINES COMPARISON (500ML vs 900ML) */}
+          <div id="lineas-botanicas" className="mt-16 pt-14 border-t border-[#E5D5C3]">
+            <div className="max-w-2xl mb-8">
+              <span className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.2em] text-[#B83B24] font-bold">
+                <Sparkles className="w-3.5 h-3.5" />
+                Comparativa Directa de Formatos
+              </span>
+              <h3 className="mt-1 font-serif text-3xl sm:text-4xl font-semibold text-[#1E140E]">
+                Nuestras 4 Líneas Botánicas (500ML vs 900ML)
+              </h3>
+              <p className="mt-1.5 text-sm text-[#5A4232]">
+                Compara los beneficios de cada ingrediente y toca{" "}
+                <strong>Ritual 500ML ($30)</strong> o{" "}
+                <strong>Ritual 900ML ($40)</strong> para sumarlo directamente a
+                tu bolsa.
+              </p>
+            </div>
 
-      {/* 2. MULTI-PRODUCT E-COMMERCE CATALOG SECTION (Expands to show multiple products together like tembleques-anita) */}
-      <AnimatePresence initial={false}>
-        {isCatalogOpen ? (
-          <motion.section
-            ref={catalogSectionRef}
-            key="catalog-store-section"
-            initial={{ opacity: 0, height: 0, y: 20 }}
-            animate={{ opacity: 1, height: "auto", y: 0 }}
-            exit={{ opacity: 0, height: 0, y: -12 }}
-            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            aria-label="Catálogo de Compras de HATOR"
-            className="relative z-20 w-full max-w-6xl px-3.5 sm:px-6 mt-9 overflow-hidden"
-          >
-            {/* Store Header Banner */}
-            <div className="rounded-3xl bg-[#1C110A]/90 border border-[#5A381E]/70 p-4 sm:p-6 mb-6 backdrop-blur-md shadow-xl">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
+              {catalogLines.map((line) => (
+                <CatalogCard
+                  key={line.id}
+                  line={line}
+                  getQuantity={getQuantity}
+                  onAddKit={handleAddKitFromEditorial}
+                  onRemoveKit={handleDecrementItem}
+                />
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 5. CEREMONIA INTERACTIVE 3-STEP HAIR QUIZ */}
+        <HairQuizSection onAddProduct={handleAddProduct} />
+
+        {/* 6. 4-STEP RITUAL GUIDE, CLIENT HD LOGO HERITAGE & COMMUNITY REVIEWS */}
+        <RitualAndHeritageSection />
+      </main>
+
+      {/* 7. LUXURY EDITORIAL FOOTER */}
+      <footer className="bg-[#121316] text-[#FBF7F2] pt-14 pb-32 border-t border-white/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+            {/* Brand Column with Restored HD Logo */}
+            <div className="md:col-span-5 flex flex-col items-start">
+              <div className="flex items-center gap-3.5">
+                <img
+                  src={BRAND_INFO.logoHdUrl}
+                  alt={BRAND_INFO.name}
+                  width={64}
+                  height={64}
+                  className="w-16 h-16 rounded-2xl object-contain bg-[#1B1C20] border border-[#F2B84B]/40 p-1"
+                />
                 <div>
-                  <span className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.22em] text-amber-300 font-semibold">
-                    <ShoppingBag className="w-3.5 h-3.5" />
-                    Tienda Oficial • Delicia E Coco
-                  </span>
-                  <h2 className="font-serif text-2xl sm:text-3xl text-white font-semibold mt-0.5">
-                    Explora Nuestra Colección
-                  </h2>
-                  <p className="text-xs sm:text-sm text-[#D5C0AA] mt-0.5">
-                    Selecciona todos los productos o kits que desees añadir a tu
-                    bolsa y envía tu pedido completo por WhatsApp.
+                  <p className="font-serif text-2xl font-bold tracking-[0.12em] text-white">
+                    {BRAND_INFO.name}
+                  </p>
+                  <p className="text-xs uppercase tracking-[0.2em] text-[#F2B84B]">
+                    Cosmética Natural • {BRAND_INFO.slogan} ({BRAND_INFO.biblicalVerse})
                   </p>
                 </div>
-
-                <button
-                  type="button"
-                  onClick={() => setIsCatalogOpen(false)}
-                  className="self-start sm:self-center rounded-full border border-[#5A381E] hover:border-amber-400/50 bg-[#2A180D] px-4 py-2 text-xs font-semibold text-[#F4E9DF] hover:text-white transition-colors cursor-pointer shrink-0"
-                >
-                  Ocultar Catálogo ▲
-                </button>
               </div>
 
-              {/* Category Filter Pills (Exact tembleques-anita Filter Bar) */}
-              <div
-                role="tablist"
-                aria-label="Filtrar productos por categoría"
-                className="mt-4 pt-4 border-t border-[#3A2210] flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"
-              >
-                {STORE_CATEGORIES.map((category) => {
-                  const isActive = activeCategory === category;
-                  return (
-                    <button
-                      key={category}
-                      type="button"
-                      role="tab"
-                      aria-selected={isActive}
-                      onClick={() => setActiveCategory(category)}
-                      className={`shrink-0 rounded-full px-4 py-2 text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
-                        isActive
-                          ? "bg-amber-500 text-[#140C06] shadow-[0_6px_20px_rgba(245,158,11,0.35)]"
-                          : "bg-[#2C190E] text-[#D5C0AA] border border-[#5A381E]/70 hover:bg-[#3A2210] hover:text-white"
-                      }`}
-                    >
-                      {category}
-                    </button>
-                  );
-                })}
+              <p className="mt-4 text-xs sm:text-sm text-[#D4BEA7] max-w-sm leading-relaxed">
+                {BRAND_INFO.biblicalQuote} Fórmulas capilares prensadas en frío,
+                libres de sal y parabenos, creadas para honrar tu belleza
+                natural.
+              </p>
+
+              <div className="mt-5 flex items-center gap-3">
+                <a
+                  href={directWhatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#F2B84B] text-[#1E140E] px-4 py-2 text-xs font-extrabold hover:bg-[#F9D47E] transition-colors"
+                >
+                  <MessageCircle className="w-3.5 h-3.5" />
+                  WhatsApp Oficial
+                </a>
+                <a
+                  href={BRAND_INFO.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Instagram de Delicia E Coco"
+                  className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors"
+                >
+                  <Instagram className="w-4 h-4" />
+                </a>
+                <a
+                  href={BRAND_INFO.tiktokUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="TikTok de Delicia E Coco"
+                  className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors"
+                >
+                  <Music2 className="w-4 h-4" />
+                </a>
               </div>
             </div>
 
-            {/* MULTI-PRODUCT SHOPPING GRID (Multiple Products Together!) */}
-            {showProductGrid ? (
-              <div className="mb-10">
-                <div className="flex items-center justify-between mb-4 px-1">
-                  <div>
-                    <h3 className="font-serif text-xl sm:text-2xl font-bold text-white">
-                      {activeCategory === "Todos"
-                        ? "Todos los Productos & Kits Disponibles"
-                        : activeCategory}
-                    </h3>
-                    <p className="text-xs text-[#D5C0AA]">
-                      Mostrando {filteredProducts.length} productos disponibles
-                      para compra inmediata
-                    </p>
-                  </div>
-                </div>
+            {/* Navigation Column */}
+            <div className="md:col-span-3 space-y-2.5 text-xs sm:text-sm">
+              <p className="font-bold uppercase tracking-[0.18em] text-[#F2B84B] text-xs mb-3">
+                Explorar Tienda
+              </p>
+              <ul className="space-y-2 text-[#D4BEA7]">
+                <li>
+                  <a href="#coleccion" className="hover:text-white transition-colors">
+                    Kits Personales 500ML ($30 USD)
+                  </a>
+                </li>
+                <li>
+                  <a href="#coleccion" className="hover:text-white transition-colors">
+                    Kits Familiares 900ML ($40 USD)
+                  </a>
+                </li>
+                <li>
+                  <a href="#coleccion" className="hover:text-white transition-colors">
+                    Tónico Acelerador Botánico ($10 USD)
+                  </a>
+                </li>
+                <li>
+                  <a href="#coleccion" className="hover:text-white transition-colors">
+                    Tratamiento Capilar 600g ($12 USD)
+                  </a>
+                </li>
+                <li>
+                  <a href="#test-capilar" className="hover:text-white transition-colors">
+                    Test de Diagnóstico Capilar
+                  </a>
+                </li>
+              </ul>
+            </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-                  {filteredProducts.map((product) => (
-                    <StoreProductCard
-                      key={product.id}
-                      product={product}
-                      quantity={getQuantity(product.id)}
-                      onAdd={handleAddProduct}
-                      onRemove={handleDecrementItem}
-                    />
-                  ))}
-                </div>
-              </div>
-            ) : null}
+            {/* Clean Standards Column */}
+            <div className="md:col-span-4 space-y-2.5 text-xs sm:text-sm">
+              <p className="font-bold uppercase tracking-[0.18em] text-[#F2B84B] text-xs mb-3">
+                Estándar Limpio Delicia E Coco
+              </p>
+              <ul className="space-y-2 text-[#D4BEA7]">
+                <li>✦ 100% Aceites Botánicos Prensados en Frío</li>
+                <li>✦ 0% Sulfatos Agresivos, Sal ni Parabenos</li>
+                <li>✦ Ideal para Rizos, Afro, Ondas, Lisos y Keratinas</li>
+                <li>✦ Envíos Seguros a Nivel Nacional</li>
+              </ul>
+            </div>
+          </div>
 
-            {/* ALL EDITORIAL LINE CARDS TOGETHER (Almendra, Coco, Romero, Argán side-by-side) */}
-            {showEditorialCards ? (
-              <div className="pb-6">
-                <div className="flex items-center justify-between mb-4 px-1">
-                  <div>
-                    <span className="text-[10px] uppercase tracking-[0.22em] text-amber-300/90 font-semibold">
-                      Comparativa de Tamaños (500ML vs 900ML)
-                    </span>
-                    <h3 className="font-serif text-xl sm:text-2xl font-bold text-white">
-                      Líneas Botánicas Completas (Almendra, Coco, Romero y Argán)
-                    </h3>
-                    <p className="text-xs text-[#D5C0AA]">
-                      También puedes tocar Producto 1 ($30) o Producto 2 ($40)
-                      dentro de cada tarjeta para sumarlo a tu pedido.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6">
-                  {catalogLines.map((line) => (
-                    <CatalogCard
-                      key={line.id}
-                      line={line}
-                      getQuantity={getQuantity}
-                      onAddKit={handleAddKitFromEditorial}
-                      onRemoveKit={handleDecrementItem}
-                    />
-                  ))}
-                </div>
-              </div>
-            ) : null}
-          </motion.section>
-        ) : null}
-      </AnimatePresence>
-
-      {/* Minimalist Luxury Footer */}
-      <footer className="relative z-20 w-full max-w-[480px] px-4 mt-10 pt-6 border-t border-[#3A2210]/60 text-center text-xs text-[#D5C0AA]/60 space-y-1">
-        <p className="font-serif tracking-[0.2em] uppercase text-[#F4E9DF]/80">
-          {BRAND_INFO.name} • Delicia E Coco
-        </p>
-        <p>Cosmética Capilar Natural • Envíos Nacionales</p>
+          <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#D4BEA7]/70">
+            <p>
+              © {new Date().getFullYear()} {BRAND_INFO.name} • Cosmética
+              Natural. Todos los derechos reservados.
+            </p>
+            <p className="inline-flex items-center gap-1">
+              Hecho con <Heart className="w-3.5 h-3.5 text-[#B83B24] fill-current" />{" "}
+              Sé Tú Mismo • Efesios 5:29
+            </p>
+          </div>
+        </div>
       </footer>
 
-      {/* Sticky Bottom E-Commerce Shopping Cart Bar (tembleques-anita CheckoutBar style) */}
+      {/* 8. STICKY SHOPPING BAG & WHATSAPP CHECKOUT BAR */}
       <StickyOrderBar
         cartItems={cartItems}
+        isCartDrawerOpen={isCartDrawerOpen}
+        onCloseCartDrawer={() => setIsCartDrawerOpen(false)}
         onIncrement={handleIncrementItem}
         onDecrement={handleDecrementItem}
         onClear={handleClearCart}
       />
 
-      {/* Brand Story & Benefits Native Dialog */}
+      {/* 9. BRAND MANIFESTO & HD LOGO NATIVE MODAL */}
       <BrandStoryDialog
         dialogRef={storyDialogRef}
         onOpenCatalog={handleOpenCatalogFromDialog}

@@ -3,12 +3,15 @@
 @tailwind utilities;
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
+  scroll-behavior: smooth;
+  --font-cormorant: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-jakarta: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
 body {
-  background-color: #0d0a08;
-  color: #f4e9df;
+  background-color: #fbf7f2;
+  color: #1e140e;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -22,25 +25,34 @@ dialog:modal {
 dialog::backdrop {
   overflow: hidden;
   overscroll-behavior: contain;
-  background-color: rgba(13, 10, 8, 0.78);
+  background-color: rgba(27, 28, 32, 0.65);
   backdrop-filter: blur(8px);
 }
 
-/* Subtle luxury scrollbar */
+/* Hide scrollbar utility for horizontal filter pills */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Subtle Ceremonia-inspired warm travertine scrollbar */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 8px;
+  height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #0d0a08;
+  background: #f3eae0;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #3a2210;
+  background: #c7af96;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #5a381e;
+  background: #9c7a5b;
 }

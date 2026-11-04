@@ -9,13 +9,17 @@ export interface KitOption {
 
 export interface CatalogLine {
   id: string;
-  emoji: string; // e.g., "🌰" | "🥥" | "🌿" | "✨"
-  ingredientName: string; // e.g., "Almendra", "Coco", "Romero", "Argán"
+  emoji: string;
+  ingredientName: string; // e.g., "Coco Virgen", "Almendra Dulce", "Romero Botánico", "Argán Dorado"
+  shortName: string; // e.g., "Coco", "Almendra", "Romero", "Argán"
   tagline: string;
   benefitBadge: string;
+  description: string;
+  idealFor: string;
+  keyIngredients: string[];
   bannerImage: string;
   bannerFallbackUrl?: string;
-  productRenderImage: string; // Ruta en /public/images/*.png (transparente)
+  productRenderImage: string;
   accentColor: string;
   circleBgColor: string;
   cardBgColor: string;
@@ -27,7 +31,7 @@ export type StoreCategory =
   | "Kits 500ML"
   | "Kits 900ML"
   | "Individuales"
-  | "Tarjetas por Línea";
+  | "Comparativa por Línea";
 
 export type ProductBadge =
   | "Más Popular"
@@ -45,6 +49,11 @@ export interface StoreProduct {
   ingredientLine: string;
   emoji: string;
   price: number;
+  compareAtPrice?: number;
+  rating: number;
+  reviewsCount: number;
+  idealFor: string;
+  description: string;
   image: string;
   bannerImage?: string;
   badge?: ProductBadge;
@@ -60,26 +69,46 @@ export interface CartItem {
   quantity: number;
 }
 
-export interface SelectedOrder {
-  line: CatalogLine;
-  kit: KitOption;
-}
-
 export interface BrandPillar {
   title: string;
   description: string;
+}
+
+export interface RitualStep {
+  stepNumber: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  duration: string;
+}
+
+export interface CustomerReview {
+  id: string;
+  author: string;
+  location: string;
+  hairType: string;
+  productUsed: string;
+  rating: number;
+  quote: string;
 }
 
 export interface BrandInfo {
   name: string;
   subBrand: string;
   slogan: string;
+  biblicalVerse: string;
+  biblicalQuote: string;
   whatsappNumber: string;
   whatsappDefaultMessage: string;
   tiktokUrl: string;
   instagramUrl: string;
   websiteUrl: string;
   avatarUrl: string;
+  logoHdUrl: string;
+  logoTransparentUrl: string;
+  emblemHdUrl: string;
+  heroEditorialImage: string;
+  ritualIngredientsImage: string;
   storyTitle: string;
   storyDescription: string;
   pillars: BrandPillar[];

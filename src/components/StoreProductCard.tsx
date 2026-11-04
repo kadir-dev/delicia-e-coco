@@ -1,7 +1,15 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { Check, Plus, Minus, ZoomIn, X, ShoppingBag } from "lucide-react";
+import { useRef, useEffect, useId } from "react";
+import {
+  Check,
+  Plus,
+  Minus,
+  ZoomIn,
+  X,
+  ShoppingBag,
+  Star,
+} from "lucide-react";
 import { StoreProduct } from "@/types/catalog";
 
 interface StoreProductCardProps {
@@ -12,12 +20,12 @@ interface StoreProductCardProps {
 }
 
 const BADGE_STYLES: Record<string, string> = {
-  "Más Popular": "bg-[#3A2210] text-amber-200 border border-amber-400/40",
-  "Tamaño Familiar": "bg-[#6B4423] text-[#F4E9DF] border border-amber-300/30",
-  "Best Seller": "bg-amber-700 text-white border border-amber-300/40",
-  "Set Completo": "bg-[#2C4629] text-emerald-100 border border-emerald-400/30",
-  Nuevo: "bg-amber-600 text-white border border-amber-200/40",
-  Exclusivo: "bg-[#1A110B] text-amber-300 border border-amber-500/40",
+  "Best Seller": "bg-[#B83B24] text-white",
+  "Más Popular": "bg-[#1E140E] text-[#F2B84B]",
+  "Tamaño Familiar": "bg-[#1E6B38] text-white",
+  "Set Completo": "bg-[#5A4232] text-[#FBF7F2]",
+  Nuevo: "bg-[#C98A22] text-[#1E140E]",
+  Exclusivo: "bg-[#1B1C20] text-[#F2B84B] border border-[#F2B84B]/40",
 };
 
 export function StoreProductCard({
@@ -26,144 +34,143 @@ export function StoreProductCard({
   onAdd,
   onRemove,
 }: StoreProductCardProps) {
-  const [isZoomed, setIsZoomed] = useState(false);
+  const quickViewDialogRef = useRef<HTMLDialogElement | null>(null);
+  const dialogTitleId = useId();
   const isSelected = quantity > 0;
 
+  // Modern Web Guidance (`light-dismiss-a-dialog` & `dialog`):
+  // Fallback for browsers without native `closedby="any"` support
   useEffect(() => {
-    if (!isZoomed) return;
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setIsZoomed(false);
-    };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [isZoomed]);
+    const dialog = quickViewDialogRef.current;
+    if (!dialog) return;
+
+    if (!("closedBy" in HTMLDialogElement.prototype)) {
+      const handleBackdropClick = (event: MouseEvent) => {
+        if (event.target !== dialog) return;
+        const rect = dialog.getBoundingClientRect();
+        const isDialogContent =
+          rect.top <= event.clientY &&
+          event.clientY <= rect.top + rect.height &&
+          rect.left <= event.clientX &&
+          event.clientX <= rect.left + rect.width;
+
+        if (isDialogContent) return;
+        dialog.close();
+      };
+
+      dialog.addEventListener("click", handleBackdropClick);
+      return () => dialog.removeEventListener("click", handleBackdropClick);
+    }
+  }, []);
 
   return (
     <>
       <article
-        onClick={() => onAdd(product)}
-        role="button"
-        tabIndex={0}
-        aria-label={`${product.name} - $${product.price}. ${
+        className={`group relative flex flex-col justify-between rounded-3xl bg-white text-[#1E140E] overflow-hidden transition-all duration-300 ${
           isSelected
-            ? `${quantity} en tu selección. Toca para añadir otro.`
-            : "Toca para añadir a tu pedido."
-        }`}
-        onKeyDown={(e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            onAdd(product);
-          }
-        }}
-        className={`group relative flex flex-col justify-between rounded-3xl bg-[#F4E9DF] text-[#23170E] overflow-hidden transition-all duration-300 cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 ${
-          isSelected
-            ? "ring-2 ring-amber-500 shadow-[0_20px_45px_-12px_rgba(217,119,6,0.4)] -translate-y-1"
-            : "border border-[#E6D7C8] shadow-[0_18px_40px_-15px_rgba(0,0,0,0.7)] hover:-translate-y-1 hover:shadow-[0_24px_50px_-12px_rgba(0,0,0,0.85)]"
+            ? "ring-2 ring-[#B83B24] shadow-[0_20px_45px_-12px_rgba(184,59,36,0.25)] -translate-y-1"
+            : "border border-[#E5D5C3] shadow-[0_10px_30px_-12px_rgba(30,20,14,0.08)] hover:-translate-y-1 hover:shadow-[0_22px_45px_-14px_rgba(30,20,14,0.16)]"
         }`}
       >
-        {/* Top Visual Showcase */}
         <div>
-          <div className="relative h-44 sm:h-48 w-full bg-[#E8D8C8] overflow-hidden flex items-center justify-center">
-            {/* Subtle Ingredient Banner Background */}
-            {product.bannerImage ? (
-              <img
-                src={product.bannerImage}
-                alt=""
-                aria-hidden="true"
-                loading="lazy"
-                fetchPriority="low"
-                className="absolute inset-0 w-full h-full object-cover opacity-30 scale-105 group-hover:scale-110 transition-transform duration-700"
-              />
-            ) : null}
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-b from-black/15 via-transparent to-[#F4E9DF]"
+          {/* 1:1 Studio Product Image Container (Ceremonia Aesthetic) */}
+          <div className="relative aspect-square w-full bg-[#F3EAE0] overflow-hidden">
+            <img
+              src={product.image}
+              alt={product.name}
+              loading="lazy"
+              width={500}
+              height={500}
+              className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
             />
 
-            {/* Decorative Sand Circle + Product Bottle Cutout */}
-            <div className="relative z-10 w-32 h-32 sm:w-36 sm:h-36 rounded-full bg-[#E2CFC0] border border-[#D4BEA9] shadow-inner flex items-center justify-center p-2 mt-2">
-              <img
-                src={product.image}
-                alt={product.name}
-                loading="lazy"
-                fetchPriority="low"
-                className="w-full h-full object-contain drop-shadow-[0_10px_14px_rgba(35,23,14,0.35)] transition-transform duration-500 group-hover:scale-108"
-              />
-            </div>
+            {/* Top Left: Quantity Selected Indicator */}
+            {isSelected ? (
+              <div className="absolute top-3.5 left-3.5 z-20 inline-flex items-center gap-1.5 rounded-full bg-[#1E140E] text-[#F2B84B] px-3 py-1 text-xs font-bold shadow-md">
+                <Check className="w-3.5 h-3.5 stroke-[3]" />
+                <span>{quantity} en bolsa</span>
+              </div>
+            ) : null}
 
-            {/* Selected Checkmark & Quantity Badge (Top Left) */}
-            <div
-              className={`absolute top-3 left-3 z-20 flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-bold shadow-md transition-all duration-200 ${
-                isSelected
-                  ? "bg-[#3A2210] text-amber-300 border border-amber-400/50 scale-100 opacity-100"
-                  : "bg-white/80 text-[#3A2210] scale-75 opacity-0 pointer-events-none"
-              }`}
-              aria-hidden={!isSelected}
-            >
-              <Check className="w-3.5 h-3.5 stroke-[3]" />
-              <span>{quantity}</span>
-            </div>
-
-            {/* Luxury Badge (Top Right) */}
+            {/* Top Right: Ceremonia Editorial Badge */}
             {product.badge ? (
               <span
-                className={`absolute top-3 right-3 z-20 rounded-full px-2.5 py-0.5 text-[10px] sm:text-[11px] font-semibold tracking-wider uppercase shadow-sm ${
-                  BADGE_STYLES[product.badge] ??
-                  "bg-[#3A2210] text-amber-100"
+                className={`absolute top-3.5 right-3.5 z-20 rounded-full px-3 py-1 text-[10px] sm:text-[11px] font-bold tracking-[0.12em] uppercase shadow-sm ${
+                  BADGE_STYLES[product.badge] ?? "bg-[#1E140E] text-white"
                 }`}
               >
                 {product.badge}
               </span>
             ) : null}
 
-            {/* Zoom / Lightbox Trigger Button (Bottom Left) */}
+            {/* Bottom Left: Quick View / Zoom Modal Trigger */}
             <button
               type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                setIsZoomed(true);
-              }}
-              aria-label={`Ver imagen ampliada de ${product.name}`}
-              title="Ampliar imagen"
-              className="absolute bottom-2.5 left-3 z-20 w-8 h-8 rounded-full bg-[#23170E]/75 hover:bg-[#23170E] text-[#F4E9DF] flex items-center justify-center backdrop-blur-sm transition-transform hover:scale-110 cursor-pointer"
+              onClick={() => quickViewDialogRef.current?.showModal()}
+              aria-label={`Vista rápida de ${product.name}`}
+              className="absolute bottom-3 left-3 z-20 inline-flex items-center gap-1.5 rounded-full bg-[#FBF7F2]/90 hover:bg-[#1E140E] text-[#1E140E] hover:text-[#FBF7F2] px-3 py-1.5 text-[11px] font-semibold backdrop-blur-md shadow-sm transition-colors cursor-pointer"
             >
               <ZoomIn className="w-3.5 h-3.5" />
+              <span>Vista Rápida</span>
             </button>
 
-            {/* Floating Price Bubble (Bottom Right of Image Header) */}
-            <div
-              className={`absolute bottom-2 right-3 z-20 rounded-full px-3 py-1 font-sans font-extrabold text-sm sm:text-base shadow-md transition-all ${
-                isSelected
-                  ? "bg-[#3A2210] text-amber-300 ring-2 ring-amber-400/50"
-                  : "bg-white text-[#23170E]"
-              }`}
-            >
-              ${product.price.toFixed(2)}
+            {/* Bottom Right: Price Tag Pill */}
+            <div className="absolute bottom-3 right-3 z-20 rounded-full bg-[#FBF7F2]/95 backdrop-blur-md px-3.5 py-1 border border-[#E5D5C3] shadow-sm flex items-baseline gap-1.5">
+              {product.compareAtPrice ? (
+                <span className="text-[11px] text-[#85654E] line-through">
+                  ${product.compareAtPrice}
+                </span>
+              ) : null}
+              <span className="font-sans font-extrabold text-sm sm:text-base text-[#1E140E]">
+                ${product.price.toFixed(2)}
+              </span>
             </div>
           </div>
 
           {/* Product Details Body */}
-          <div className="p-3.5 sm:p-4 pb-2">
-            <div className="flex items-center gap-1.5 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.14em] text-[#8C5828]">
-              <span>{product.emoji}</span>
-              <span>Línea {product.ingredientLine}</span>
-              <span>•</span>
-              <span>{product.category}</span>
+          <div className="p-4 sm:p-5 pb-3">
+            {/* Star Rating & Reviews Row (Ceremonia Social Proof) */}
+            <div className="flex items-center justify-between gap-2 text-xs">
+              <div className="flex items-center gap-1 text-[#C98A22]">
+                {[...Array(5)].map((_, idx) => (
+                  <Star
+                    key={idx}
+                    className="w-3.5 h-3.5 fill-current"
+                    aria-hidden="true"
+                  />
+                ))}
+                <span className="ml-1 font-bold text-[#1E140E]">
+                  {product.rating.toFixed(1)}
+                </span>
+                <span className="text-[#85654E]">
+                  ({product.reviewsCount})
+                </span>
+              </div>
+
+              <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#B83B24]">
+                {product.emoji} {product.ingredientLine}
+              </span>
             </div>
 
-            <h3 className="mt-1 font-serif font-bold text-lg sm:text-xl leading-snug text-[#1A110B]">
+            {/* Product Title */}
+            <h3 className="mt-2 font-serif font-bold text-xl sm:text-2xl leading-snug text-[#1E140E]">
               {product.name}
             </h3>
 
-            <p className="text-xs font-semibold text-[#5A381E] mt-0.5">
+            {/* Subtitle & Ideal For */}
+            <p className="text-xs font-semibold text-[#5A4232] mt-0.5">
               {product.subtitle}
             </p>
+            <p className="mt-1.5 inline-block rounded-lg bg-[#F5ECE1] px-2.5 py-1 text-[11px] font-medium text-[#5A4232]">
+              <strong className="text-[#1E140E]">Ideal para:</strong>{" "}
+              {product.idealFor}
+            </p>
 
-            {/* Included Items List */}
-            <ul className="mt-2 space-y-0.5 text-[11.5px] sm:text-xs text-[#3D291A] leading-relaxed border-t border-[#E5D5C5] pt-2">
+            {/* Included Ritual Items */}
+            <ul className="mt-3 space-y-1 text-xs text-[#5A4232] border-t border-[#F3EAE0] pt-2.5">
               {product.items.map((item, idx) => (
                 <li key={idx} className="flex items-start gap-1.5">
-                  <span className="text-[#8C5828] font-bold">•</span>
+                  <span className="text-[#B83B24] font-bold">✦</span>
                   <span>{item}</span>
                 </li>
               ))}
@@ -171,19 +178,16 @@ export function StoreProductCard({
           </div>
         </div>
 
-        {/* Interactive Add / Stepper Footer (tembleques-anita pattern) */}
-        <div className="px-3.5 pb-3.5 sm:px-4 sm:pb-4 pt-2 mt-1">
+        {/* Ceremonia-Style Full-Width Add-to-Bag Button / Stepper */}
+        <div className="px-4 pb-4 sm:px-5 sm:pb-5 pt-2">
           {isSelected ? (
-            <div
-              onClick={(e) => e.stopPropagation()}
-              className="flex items-center justify-between gap-2 rounded-2xl bg-[#3A2210] text-[#F4E9DF] px-3 py-2 shadow-md border border-amber-500/40"
-            >
+            <div className="flex items-center justify-between gap-2 rounded-full bg-[#1E140E] text-[#FBF7F2] px-4 py-2.5 shadow-md">
               <div className="text-left">
-                <span className="block text-[10px] uppercase tracking-wider text-amber-300/90 font-semibold">
-                  En tu pedido
+                <span className="block text-[10px] uppercase tracking-wider text-[#F2B84B] font-bold">
+                  En tu bolsa ({quantity})
                 </span>
                 <span className="text-xs font-bold text-white">
-                  Subtotal: ${(product.price * quantity).toFixed(2)}
+                  Subtotal: ${(product.price * quantity).toFixed(2)} USD
                 </span>
               </div>
 
@@ -192,13 +196,13 @@ export function StoreProductCard({
                   type="button"
                   onClick={() => onRemove(product.id)}
                   aria-label={`Quitar una unidad de ${product.name}`}
-                  className="w-7 h-7 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors cursor-pointer"
+                  className="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors cursor-pointer"
                 >
                   <Minus className="w-3.5 h-3.5" />
                 </button>
                 <span
                   aria-live="polite"
-                  className="min-w-[1.25rem] text-center font-bold text-sm text-amber-300"
+                  className="min-w-[1.25rem] text-center font-bold text-sm text-[#F2B84B]"
                 >
                   {quantity}
                 </span>
@@ -206,91 +210,104 @@ export function StoreProductCard({
                   type="button"
                   onClick={() => onAdd(product)}
                   aria-label={`Añadir otra unidad de ${product.name}`}
-                  className="w-7 h-7 rounded-full bg-amber-500 hover:bg-amber-400 text-[#1A110B] flex items-center justify-center transition-colors cursor-pointer"
+                  className="w-8 h-8 rounded-full bg-[#F2B84B] hover:bg-[#F9D47E] text-[#1E140E] flex items-center justify-center transition-colors cursor-pointer"
                 >
                   <Plus className="w-3.5 h-3.5 stroke-[2.5]" />
                 </button>
               </div>
             </div>
           ) : (
-            <div className="flex items-center justify-between gap-2 rounded-2xl bg-[#EAE0D5] group-hover:bg-[#3A2210] text-[#3A2210] group-hover:text-white px-3.5 py-2.5 transition-colors duration-200 border border-[#DAC8B6]">
-              <span className="text-xs font-semibold flex items-center gap-1.5">
-                <ShoppingBag className="w-3.5 h-3.5 opacity-80" />
-                Toca para añadir
+            <button
+              type="button"
+              onClick={() => onAdd(product)}
+              className="w-full flex items-center justify-between rounded-full bg-[#F3EAE0] hover:bg-[#1E140E] text-[#1E140E] hover:text-[#FBF7F2] border border-[#D4BEA7] hover:border-[#1E140E] px-5 py-3 text-xs sm:text-sm font-bold transition-all duration-200 cursor-pointer group/btn"
+            >
+              <span className="inline-flex items-center gap-2">
+                <ShoppingBag className="w-4 h-4 text-[#B83B24] group-hover/btn:text-[#F2B84B] transition-colors" />
+                <span>Añadir a la Bolsa</span>
               </span>
-              <span className="inline-flex items-center gap-1 rounded-full bg-[#3A2210] group-hover:bg-amber-500 text-white group-hover:text-[#1A110B] px-2.5 py-0.5 text-xs font-bold transition-colors">
-                <Plus className="w-3 h-3 stroke-[2.5]" />
-                Añadir
+              <span className="font-extrabold">
+                ${product.price.toFixed(2)} USD
               </span>
-            </div>
+            </button>
           )}
         </div>
       </article>
 
-      {/* Lightbox Modal for Zooming Product Image */}
-      {isZoomed ? (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={`Vista detallada de ${product.name}`}
-          onClick={() => setIsZoomed(false)}
-          className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4"
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-md rounded-3xl bg-[#F4E9DF] text-[#23170E] p-5 shadow-2xl border border-amber-500/40"
-          >
-            <button
-              type="button"
-              onClick={() => setIsZoomed(false)}
-              aria-label="Cerrar vista ampliada"
-              className="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-[#3A2210] text-white flex items-center justify-center hover:bg-[#23170E] cursor-pointer"
-            >
-              <X className="w-4 h-4" />
-            </button>
+      {/* Native Modal Dialog for Quick-View (Modern Web Guidance `dialog` & `light-dismiss-a-dialog`) */}
+      <dialog
+        ref={quickViewDialogRef}
+        aria-labelledby={dialogTitleId}
+        {...({ closedby: "any" } as Record<string, string>)}
+        className="m-auto w-[92vw] max-w-xl rounded-3xl bg-[#FBF7F2] text-[#1E140E] border border-[#D4BEA7] p-0 shadow-2xl open:block"
+      >
+        <div className="grid grid-cols-1 sm:grid-cols-2 overflow-hidden">
+          <div className="bg-[#F3EAE0] aspect-square sm:aspect-auto">
+            <img
+              src={product.image}
+              alt={product.name}
+              fetchPriority="low"
+              loading="lazy"
+              className="w-full h-full object-cover"
+            />
+          </div>
 
-            <div className="w-56 h-56 mx-auto rounded-full bg-[#E6D7C8] border-2 border-[#D4BEA9] flex items-center justify-center p-4 shadow-inner">
-              <img
-                src={product.image}
-                alt={product.name}
-                className="w-full h-full object-contain drop-shadow-2xl"
-              />
-            </div>
+          <div className="p-5 sm:p-6 flex flex-col justify-between">
+            <div>
+              <div className="flex items-start justify-between gap-2">
+                <span className="text-[11px] uppercase tracking-[0.16em] font-bold text-[#B83B24]">
+                  {product.emoji} {product.ingredientLine}
+                </span>
+                <form method="dialog">
+                  <button
+                    type="submit"
+                    autoFocus
+                    aria-label="Cerrar vista rápida"
+                    className="w-8 h-8 rounded-full bg-[#F3EAE0] hover:bg-[#E5D5C3] text-[#1E140E] flex items-center justify-center cursor-pointer"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                </form>
+              </div>
 
-            <div className="mt-4 text-center">
-              <span className="text-xs uppercase tracking-widest font-bold text-[#8C5828]">
-                {product.emoji} Línea {product.ingredientLine}
-              </span>
-              <h3 className="font-serif font-bold text-2xl text-[#1A110B] mt-0.5">
+              <h3
+                id={dialogTitleId}
+                className="mt-1 font-serif font-bold text-2xl text-[#1E140E]"
+              >
                 {product.name}
               </h3>
-              <p className="text-sm font-medium text-[#5A381E]">
-                {product.subtitle} —{" "}
-                <strong className="text-[#3A2210]">
-                  ${product.price.toFixed(2)}
-                </strong>
+
+              <p className="mt-1 text-lg font-extrabold text-[#B83B24]">
+                ${product.price.toFixed(2)} USD
               </p>
 
-              <ul className="mt-3 text-xs text-[#2F2015] space-y-1 bg-white/60 rounded-2xl p-3 text-left">
+              <p className="mt-2 text-xs text-[#5A4232] leading-relaxed">
+                {product.description}
+              </p>
+
+              <ul className="mt-3 space-y-1 text-xs text-[#1E140E] bg-[#F3EAE0] rounded-2xl p-3">
                 {product.items.map((it, idx) => (
-                  <li key={idx}>• {it}</li>
+                  <li key={idx} className="flex items-start gap-1.5">
+                    <span className="text-[#B83B24] font-bold">✦</span>
+                    <span>{it}</span>
+                  </li>
                 ))}
               </ul>
-
-              <button
-                type="button"
-                onClick={() => {
-                  onAdd(product);
-                  setIsZoomed(false);
-                }}
-                className="mt-4 w-full rounded-full bg-[#3A2210] hover:bg-[#28160A] text-white font-semibold text-sm py-3 px-5 shadow-lg cursor-pointer"
-              >
-                + Añadir a mi pedido (${product.price.toFixed(2)})
-              </button>
             </div>
+
+            <button
+              type="button"
+              onClick={() => {
+                onAdd(product);
+                quickViewDialogRef.current?.close();
+              }}
+              className="mt-5 w-full rounded-full bg-[#1E140E] hover:bg-[#B83B24] text-[#FBF7F2] font-bold text-xs sm:text-sm py-3.5 px-5 transition-colors cursor-pointer shadow-lg"
+            >
+              + Añadir a la Bolsa — ${product.price.toFixed(2)} USD
+            </button>
           </div>
         </div>
-      ) : null}
+      </dialog>
     </>
   );
 }

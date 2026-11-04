@@ -1,26 +1,10 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
-const cormorant = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
-  variable: "--font-cormorant",
-  display: "swap",
-});
-
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-jakarta",
-  display: "swap",
-});
-
 export const metadata: Metadata = {
-  title: "HATOR • Delicia E Coco | Cosmética Natural Capilar de Lujo",
+  title: "DELICIA E COCO | Cosmética Natural • Sé Tú Mismo (Ef. 5:29)",
   description:
-    "Sé una Diosa de tu belleza natural. Descubre nuestros kits capilares botánicos de Almendra, Coco, Romero y Argán.",
+    "Celebra la naturaleza de tu cabello con rituales botánicos prensados en frío de Coco Virgen, Almendra Dulce, Romero Botánico y Argán Dorado. Libres de sal y parabenos.",
 };
 
 export default function RootLayout({
@@ -29,8 +13,20 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es" className={`${cormorant.variable} ${jakarta.variable}`}>
-      <body className="font-sans bg-[#0D0A08] text-[#F4E9DF] selection:bg-amber-500/30 selection:text-amber-100">
+    <html lang="es">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet"
+        />
+      </head>
+      <body className="font-sans bg-[#FBF7F2] text-[#1E140E] selection:bg-[#F2B84B]/40 selection:text-[#1E140E]">
         {children}
       </body>
     </html>
