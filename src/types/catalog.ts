@@ -99,6 +99,7 @@ export interface BrandInfo {
   biblicalVerse: string;
   biblicalQuote: string;
   whatsappNumber: string;
+  whatsappDisplayNumber: string;
   whatsappDefaultMessage: string;
   tiktokUrl: string;
   instagramUrl: string;

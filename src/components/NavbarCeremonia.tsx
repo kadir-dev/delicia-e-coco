@@ -139,11 +139,11 @@ export function NavbarCeremonia({
               href={directWhatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Asesoría por WhatsApp"
+              aria-label={`Asesoría por WhatsApp al ${BRAND_INFO.whatsappDisplayNumber}`}
               className="inline-flex items-center gap-1.5 rounded-full bg-[#1E6B38]/10 hover:bg-[#1E6B38]/20 text-[#144926] border border-[#1E6B38]/25 px-3 py-2 text-xs font-semibold transition-colors"
             >
               <MessageCircle className="w-4 h-4" />
-              <span className="hidden md:inline">Asesoría</span>
+              <span className="hidden md:inline">WhatsApp {BRAND_INFO.whatsappDisplayNumber}</span>
             </a>
 
             <button

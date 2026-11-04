@@ -363,7 +363,7 @@ export default function HomePage() {
                   className="inline-flex items-center gap-1.5 rounded-full bg-[#F2B84B] text-[#1E140E] px-4 py-2 text-xs font-extrabold hover:bg-[#F9D47E] transition-colors"
                 >
                   <MessageCircle className="w-3.5 h-3.5" />
-                  WhatsApp Oficial
+                  WhatsApp {BRAND_INFO.whatsappDisplayNumber}
                 </a>
                 <a
                   href={BRAND_INFO.instagramUrl}

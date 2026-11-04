@@ -14,11 +14,12 @@ export const BRAND_INFO: BrandInfo = {
   biblicalVerse: "EF. 5:29",
   biblicalQuote:
     "«Porque nadie aborreció jamás a su propia carne, sino que la sustenta y la cuida.» — Efesios 5:29",
-  whatsappNumber: "573000000000", // Reemplazar con el número real de la marca
+  whatsappNumber: "50768799849",
+  whatsappDisplayNumber: "6879-9849",
   whatsappDefaultMessage:
     "¡Hola Delicia E Coco! 🌿🥥 Me gustaría recibir asesoría personalizada sobre sus rituales capilares naturales.",
-  tiktokUrl: "https://www.tiktok.com/@deliciaecoco",
-  instagramUrl: "https://www.instagram.com/deliciaecoco",
+  tiktokUrl: "https://www.tiktok.com/@delicia_ecoco",
+  instagramUrl: "https://www.instagram.com/delicia_ecoco",
   websiteUrl: "#nuestra-historia",
   avatarUrl: "/images/logo-delicia-emblem-hd.png",
   logoHdUrl: "/images/logo-delicia-hd.png",
