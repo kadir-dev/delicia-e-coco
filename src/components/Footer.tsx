@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { Instagram, MessageCircle, Music2 } from "lucide-react";
+import { Instagram, MessageCircle } from "lucide-react";
 import { BRAND_INFO } from "@/data/brandData";
 
 const QUICK_LINKS = [
@@ -99,17 +99,6 @@ export function Footer() {
               >
                 <Instagram className="w-4 h-4 text-amber" />
                 <span>{BRAND_INFO.instagramHandle}</span>
-              </a>
-
-              <a
-                href={BRAND_INFO.tiktokUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`TikTok ${BRAND_INFO.tiktokHandle}`}
-                className="inline-flex items-center gap-1.5 rounded-full bg-ink-soft hover:bg-cream/15 border border-cream/15 text-cream px-3.5 py-2.5 text-xs font-medium transition-colors"
-              >
-                <Music2 className="w-4 h-4 text-amber" />
-                <span>TikTok</span>
               </a>
             </div>
           </div>

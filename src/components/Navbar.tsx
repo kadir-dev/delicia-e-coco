@@ -7,7 +7,6 @@ import {
   Instagram,
   Menu,
   MessageCircle,
-  Music2,
   ShoppingBag,
   X,
 } from "lucide-react";
@@ -188,15 +187,6 @@ export function Navbar({ totalItems, isHydrated, onOpenCart }: NavbarProps) {
                   >
                     <Instagram className="w-3.5 h-3.5" />
                     Instagram
-                  </a>
-                  <a
-                    href={BRAND_INFO.tiktokUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-full bg-cream-warm text-espresso px-3.5 py-2 text-xs font-semibold"
-                  >
-                    <Music2 className="w-3.5 h-3.5" />
-                    TikTok
                   </a>
                 </div>
               </div>
