@@ -5,11 +5,11 @@ import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   Check,
+  Leaf,
   MessageCircle,
   Minus,
   Plus,
   ShoppingBag,
-  Sparkles,
 } from "lucide-react";
 import {
   BRAND_INFO,
@@ -87,7 +87,7 @@ export function OffersAndRoutineSection({
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div>
               <p className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.18em] font-bold text-terracotta">
-                <Sparkles className="w-3.5 h-3.5" />
+                <Leaf className="w-3.5 h-3.5" />
                 Guía Rápida en 1 Clic
               </p>
               <h3 className="mt-1 font-serif text-2xl font-semibold text-espresso">
@@ -192,7 +192,8 @@ export function OffersAndRoutineSection({
                       src={offer.image}
                       alt={offer.name}
                       fill
-                      sizes="(max-width: 768px) 100vw, 33vw"
+                      quality={90}
+                      sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 31vw"
                       className={`object-cover ${getOfferObjectPosition(
                         offer.id
                       )} transition-transform duration-700 group-hover:scale-[1.04]`}
@@ -210,7 +211,7 @@ export function OffersAndRoutineSection({
                     {/* Recommended Indicator */}
                     {isRecommended ? (
                       <span className="absolute top-4 right-4 z-10 inline-flex items-center gap-1 rounded-full bg-ink/90 backdrop-blur-sm text-amber px-3 py-1 text-[10px] uppercase tracking-[0.12em] font-bold shadow-sm">
-                        <Sparkles className="w-3 h-3" />
+                        <Check className="w-3 h-3" />
                         Sugerido
                       </span>
                     ) : null}

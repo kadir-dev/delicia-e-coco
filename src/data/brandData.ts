@@ -88,7 +88,7 @@ export const BOTANICAL_INGREDIENTS: BotanicalIngredient[] = [
     description:
       "Revitaliza la raíz, aporta brillo natural y purifica el cuero cabelludo de forma gentil.",
     accentTag: "Purificante",
-    icon: "sparkles",
+    icon: "flower",
   },
   {
     id: "aceite-de-romero",
@@ -142,7 +142,7 @@ export const CORE_BENEFITS: CoreBenefit[] = [
     title: "Aporta brillo, suavidad y volumen",
     description:
       "El clavito de olor y el aceite esencial de naranja dejan tu melena con cuerpo natural, frescura y luminosidad sin sensación grasa.",
-    icon: "sparkles",
+    icon: "sun",
   },
   {
     id: "limpia-revitaliza",
@@ -242,7 +242,7 @@ export const HAIR_PROFILES: HairProfile[] = [
     applicationTip:
       "Aplica especialmente en entradas, coronilla y nuca sobre cuero cabelludo limpio o húmedo para potenciar la absorción.",
     recommendedOfferId: "tonico-500ml",
-    emoji: "✨",
+    emoji: "🌱",
   },
   {
     id: "rizos-afro-seco",

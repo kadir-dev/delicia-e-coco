@@ -14,25 +14,25 @@ const BENTO_LAYOUT: Record<
     spanClass: "sm:col-span-2 lg:col-span-7",
     heightClass: "aspect-[4/4.3] lg:aspect-auto lg:h-[540px]",
     objectPos: "object-[50%_15%]",
-    sizes: "(max-width: 1024px) 100vw, 58vw",
+    sizes: "(max-width: 640px) 92vw, (max-width: 1024px) 92vw, 56vw",
   },
   "editorial-cesped": {
     spanClass: "sm:col-span-1 lg:col-span-5",
     heightClass: "aspect-[4/5] lg:aspect-auto lg:h-[540px]",
     objectPos: "object-[50%_12%]",
-    sizes: "(max-width: 1024px) 50vw, 42vw",
+    sizes: "(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 40vw",
   },
   "editorial-naturaleza": {
     spanClass: "sm:col-span-1 lg:col-span-6",
     heightClass: "aspect-[4/5] lg:aspect-auto lg:h-[540px]",
     objectPos: "object-top",
-    sizes: "(max-width: 1024px) 50vw, 50vw",
+    sizes: "(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 48vw",
   },
   "editorial-bolsa": {
     spanClass: "sm:col-span-2 lg:col-span-6",
     heightClass: "aspect-[4/4.8] lg:aspect-auto lg:h-[540px]",
     objectPos: "object-[50%_15%]",
-    sizes: "(max-width: 1024px) 100vw, 50vw",
+    sizes: "(max-width: 640px) 92vw, (max-width: 1024px) 92vw, 48vw",
   },
 };
 
@@ -68,6 +68,7 @@ export function HeritageAndGallerySection() {
               src={BRAND_INFO.logoUrl}
               alt="Logo oficial DELICIA E COCO Cosmética Natural — Sé Tú Mismo Efesios 5:29"
               fill
+              quality={90}
               sizes="(max-width: 640px) 176px, 224px"
               className="object-contain"
             />
@@ -150,6 +151,7 @@ export function HeritageAndGallerySection() {
                       src={item.src}
                       alt={item.alt}
                       fill
+                      quality={90}
                       sizes={cfg.sizes}
                       className={`object-cover ${cfg.objectPos} transition-transform duration-700 ease-out group-hover:scale-[1.04]`}
                     />

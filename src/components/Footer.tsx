@@ -30,6 +30,7 @@ export function Footer() {
                   src={BRAND_INFO.logoUrl}
                   alt={`Logo ${BRAND_INFO.name}`}
                   fill
+                  quality={90}
                   sizes="56px"
                   className="object-contain"
                 />

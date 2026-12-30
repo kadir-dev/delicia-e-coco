@@ -216,6 +216,7 @@ export function StickyCartDrawer({
                           src={item.image}
                           alt={item.name}
                           fill
+                          quality={90}
                           sizes="64px"
                           className="object-cover object-top"
                         />

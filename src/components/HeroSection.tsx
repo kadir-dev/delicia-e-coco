@@ -5,10 +5,10 @@ import { motion } from "framer-motion";
 import {
   ArrowRight,
   Check,
+  Heart,
   Leaf,
   Plus,
   ShieldCheck,
-  Sparkles,
 } from "lucide-react";
 import {
   BOTANICAL_INGREDIENTS,
@@ -142,7 +142,7 @@ export function HeroSection({
                 ·
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5 text-amber-deep" />
+                <Heart className="w-3.5 h-3.5 text-terracotta" />
                 Apto para Rizos y Niños
               </span>
             </motion.div>
@@ -163,7 +163,8 @@ export function HeroSection({
                     src={BRAND_INFO.logoUrl}
                     alt={`Sello oficial ${BRAND_INFO.name}`}
                     fill
-                    sizes="80px"
+                    quality={90}
+                    sizes="(max-width: 640px) 64px, 80px"
                     className="object-contain"
                   />
                 </div>
@@ -175,7 +176,8 @@ export function HeroSection({
                   alt="Tónico Capilar Fortalecedor Natural DELICIA E COCO 500ml con ingredientes botánicos"
                   fill
                   priority
-                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  quality={90}
+                  sizes="(max-width: 640px) 92vw, (max-width: 1024px) 440px, 500px"
                   className="object-cover object-center"
                 />
 
@@ -231,8 +233,8 @@ export function HeroSection({
               key={`${label}-${idx}`}
               className="inline-flex items-center gap-5 mx-5 text-[11px] sm:text-xs uppercase tracking-[0.2em] font-medium whitespace-nowrap"
             >
-              <span aria-hidden="true" className="text-amber text-[10px]">
-                ✦
+              <span aria-hidden="true" className="text-amber text-xs">
+                •
               </span>
               <span>{label}</span>
             </span>

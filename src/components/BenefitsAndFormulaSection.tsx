@@ -7,9 +7,9 @@ import {
   Droplets,
   FileText,
   Flame,
+  Flower2,
   Leaf,
   ShieldCheck,
-  Sparkles,
   Sprout,
   Sun,
   X,
@@ -30,8 +30,8 @@ function renderBenefitIcon(icon: BenefitIconKey) {
       return <Sprout className={cls} />;
     case "shield":
       return <ShieldCheck className={cls} />;
-    case "sparkles":
-      return <Sparkles className={cls} />;
+    case "sun":
+      return <Sun className={cls} />;
     case "droplets":
       return <Droplets className={cls} />;
   }
@@ -44,8 +44,8 @@ function renderIngredientIcon(icon: IngredientIconKey, active: boolean) {
       return <Leaf className={cls} />;
     case "flame":
       return <Flame className={cls} />;
-    case "sparkles":
-      return <Sparkles className={cls} />;
+    case "flower":
+      return <Flower2 className={cls} />;
     case "sprout":
       return <Sprout className={cls} />;
     case "droplets":
@@ -312,9 +312,10 @@ export function BenefitsAndFormulaSection() {
             <Image
               src={BRAND_INFO.benefitsSheetImage}
               alt="Ficha oficial de beneficios y fórmula 100% natural del Tónico Capilar Fortalecedor DELICIA E COCO"
-              width={1400}
-              height={764}
-              sizes="(max-width: 1024px) 94vw, 896px"
+              width={1800}
+              height={982}
+              quality={90}
+              sizes="(max-width: 640px) 94vw, (max-width: 1024px) 90vw, 896px"
               className="w-full h-auto object-contain"
             />
           </div>

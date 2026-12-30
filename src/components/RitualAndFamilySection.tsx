@@ -94,7 +94,8 @@ export function RitualAndFamilySection() {
                   src="/images/deliz/familia-rizos.webp"
                   alt="Niña con rizos naturales sonriendo mientras sostiene el Tónico Capilar Fortalecedor DELICIA E COCO"
                   fill
-                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  quality={90}
+                  sizes="(max-width: 640px) 92vw, (max-width: 1024px) 80vw, 46vw"
                   className="object-cover object-top"
                 />
               </div>

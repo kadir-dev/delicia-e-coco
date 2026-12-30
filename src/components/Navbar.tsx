@@ -59,7 +59,8 @@ export function Navbar({ totalItems, isHydrated, onOpenCart }: NavbarProps) {
                   src={BRAND_INFO.logoUrl}
                   alt={`Emblema oficial ${BRAND_INFO.name}`}
                   fill
-                  sizes="44px"
+                  quality={90}
+                  sizes="(max-width: 640px) 36px, 44px"
                   priority
                   className="object-contain"
                 />

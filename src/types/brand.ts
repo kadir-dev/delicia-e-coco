@@ -8,12 +8,12 @@ export type OfferBadgeTone = "terracotta" | "amber" | "botanical";
 export type IngredientIconKey =
   | "leaf"
   | "flame"
-  | "sparkles"
+  | "flower"
   | "sprout"
   | "droplets"
   | "sun";
 
-export type BenefitIconKey = "sprout" | "shield" | "sparkles" | "droplets";
+export type BenefitIconKey = "sprout" | "shield" | "sun" | "droplets";
 
 export interface BrandPillar {
   title: string;
