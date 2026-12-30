@@ -38,7 +38,9 @@ function renderBenefitIcon(icon: BenefitIconKey) {
 }
 
 function renderIngredientIcon(icon: IngredientIconKey, active: boolean) {
-  const cls = active ? "w-4 h-4 text-amber" : "w-4 h-4 text-terracotta";
+  const cls = active
+    ? "w-3.5 h-3.5 text-white shrink-0"
+    : "w-3.5 h-3.5 text-terracotta shrink-0";
   switch (icon) {
     case "leaf":
       return <Leaf className={cls} />;
@@ -159,33 +161,34 @@ export function BenefitsAndFormulaSection() {
           </div>
         </div>
 
-        {/* BLOCK B: ALCHEMY OF 6 REAL INGREDIENTS */}
+        {/* BLOCK B: ALCHEMY OF 6 REAL INGREDIENTS (1-Click Chip Pattern — Instant Visibility on Mobile & Desktop) */}
         <div
           id="formula"
-          className="scroll-mt-24 rounded-[32px] bg-cream-warm/75 border border-espresso/10 p-6 sm:p-10 lg:p-12"
+          className="scroll-mt-24 rounded-3xl bg-cream-warm/75 border border-espresso/10 p-5 sm:p-8 lg:p-10 shadow-sm"
         >
-          <div className="max-w-2xl mb-8">
-            <span className="text-[11px] uppercase tracking-[0.22em] font-bold text-botanical">
-              Transparencia Total en Etiqueta
-            </span>
-            <h2 className="mt-2 font-serif text-3xl sm:text-5xl font-medium text-espresso leading-[1.08]">
-              Alquimia de{" "}
-              <span className="italic font-normal text-terracotta">
-                6 ingredientes reales
+          <div className="flex flex-col gap-5">
+            <div className="max-w-2xl">
+              <span className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.2em] font-bold text-botanical">
+                <Leaf className="w-3.5 h-3.5" />
+                Transparencia Total en Etiqueta • 1 Clic
               </span>
-            </h2>
-            <p className="mt-2.5 text-sm sm:text-base text-espresso-muted">
-              Explora cada activo botánico presente en nuestro Tónico Capilar y
-              descubre cómo trabaja en tu cuero cabelludo.
-            </p>
-          </div>
+              <h2 className="mt-1.5 font-serif text-3xl sm:text-5xl font-medium text-espresso leading-[1.08]">
+                Alquimia de{" "}
+                <span className="italic font-normal text-terracotta">
+                  6 ingredientes reales
+                </span>
+              </h2>
+              <p className="mt-2 text-xs sm:text-sm text-espresso-muted">
+                Toca cualquier ingrediente para ver al instante cómo trabaja en
+                tu cuero cabelludo.
+              </p>
+            </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
-            {/* 6 Interactive Selector Pills/Cards */}
+            {/* 6 Compact 1-Click Chips */}
             <div
               role="tablist"
               aria-label="Ingredientes botánicos del tónico"
-              className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-3"
+              className="flex flex-wrap gap-2"
             >
               {BOTANICAL_INGREDIENTS.map((ingredient) => {
                 const isActive = ingredient.id === activeIngredient.id;
@@ -196,82 +199,60 @@ export function BenefitsAndFormulaSection() {
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => setSelectedIngredientId(ingredient.id)}
-                    className={`text-left rounded-2xl p-4 border transition-all duration-200 cursor-pointer flex flex-col justify-between gap-2 ${
+                    className={`inline-flex items-center gap-1.5 rounded-full px-3.5 sm:px-4 py-2 text-xs sm:text-[13px] font-semibold transition-all duration-200 cursor-pointer border [-webkit-tap-highlight-color:transparent] ${
                       isActive
-                        ? "bg-ink text-cream border-ink shadow-lg"
-                        : "bg-cream text-espresso border-espresso/15 hover:border-terracotta/45"
+                        ? "bg-terracotta text-white border-terracotta shadow-sm"
+                        : "bg-white text-espresso border-espresso/15 hover:border-terracotta/50"
                     }`}
                   >
-                    <div className="flex items-center justify-between gap-2">
-                      <span
-                        className={`w-8 h-8 rounded-xl flex items-center justify-center ${
-                          isActive ? "bg-ink-soft" : "bg-cream-warm"
-                        }`}
-                      >
-                        {renderIngredientIcon(ingredient.icon, isActive)}
-                      </span>
-                      <span
-                        className={`text-[10px] uppercase tracking-[0.16em] font-bold ${
-                          isActive ? "text-amber" : "text-espresso-light"
-                        }`}
-                      >
-                        {ingredient.accentTag}
-                      </span>
-                    </div>
-
-                    <div>
-                      <p className="font-serif text-lg font-semibold leading-snug">
-                        {ingredient.name}
-                      </p>
-                      <p
-                        className={`text-xs mt-0.5 ${
-                          isActive ? "text-cream/75" : "text-espresso-muted"
-                        }`}
-                      >
-                        {ingredient.shortRole}
-                      </p>
-                    </div>
+                    {renderIngredientIcon(ingredient.icon, isActive)}
+                    <span>{ingredient.name}</span>
                   </button>
                 );
               })}
             </div>
+          </div>
 
-            {/* Editorial Detail Panel */}
-            <div className="lg:col-span-6 flex">
-              <div className="w-full rounded-3xl bg-white border border-espresso/10 p-6 sm:p-8 lg:p-10 shadow-sm flex flex-col justify-between">
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={activeIngredient.id}
-                    initial={{ opacity: 0, y: 12 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -12 }}
-                    transition={{ duration: 0.28, ease: EASE_EDITORIAL }}
-                  >
-                    <span className="inline-flex items-center gap-2 rounded-full bg-botanical-light text-botanical px-3.5 py-1 text-[11px] uppercase tracking-[0.16em] font-bold">
-                      {activeIngredient.accentTag} • {activeIngredient.shortRole}
-                    </span>
-
-                    <h3 className="mt-4 font-serif text-3xl sm:text-4xl font-semibold text-espresso leading-tight">
-                      {activeIngredient.name}
-                    </h3>
-
-                    <p className="mt-4 text-base sm:text-lg text-espresso-muted leading-relaxed">
-                      {activeIngredient.description}
-                    </p>
-                  </motion.div>
-                </AnimatePresence>
-
-                <div className="mt-8 pt-5 border-t border-espresso/10 flex flex-wrap items-center justify-between gap-3 text-xs text-espresso-muted">
-                  <span className="font-semibold text-espresso">
-                    {BRAND_INFO.usageNotice}
-                  </span>
-                  <span className="text-espresso-light">
-                    Presentación 500ml · @delicia_ecoco
+          {/* Instant Inline Legend Panel (always visible directly beneath the chips) */}
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeIngredient.id}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.24, ease: EASE_EDITORIAL }}
+              className="mt-5 pt-5 border-t border-espresso/10 grid grid-cols-1 lg:grid-cols-12 gap-4 items-center"
+            >
+              <div className="lg:col-span-8 space-y-2">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="inline-flex items-center rounded-full bg-botanical-light text-botanical px-3 py-0.5 text-[10px] sm:text-[11px] uppercase tracking-[0.14em] font-bold">
+                    {activeIngredient.accentTag} • {activeIngredient.shortRole}
                   </span>
                 </div>
+
+                <h3 className="font-serif text-2xl sm:text-3xl font-semibold text-espresso leading-snug">
+                  {activeIngredient.name}
+                </h3>
+
+                <p className="text-sm sm:text-base text-espresso-muted leading-relaxed">
+                  {activeIngredient.description}
+                </p>
               </div>
-            </div>
-          </div>
+
+              <div className="lg:col-span-4 rounded-2xl bg-white/90 border border-espresso/10 px-4 py-3.5 text-xs space-y-1.5">
+                <p className="text-espresso-muted">
+                  <strong className="text-espresso">Acción clave:</strong>{" "}
+                  {activeIngredient.shortRole}
+                </p>
+                <p className="text-botanical font-semibold">
+                  {BRAND_INFO.usageNotice}
+                </p>
+                <p className="text-[11px] text-espresso-light">
+                  Presentación 500ml · @delicia_ecoco
+                </p>
+              </div>
+            </motion.div>
+          </AnimatePresence>
         </div>
       </div>
 
