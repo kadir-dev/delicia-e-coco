@@ -14,37 +14,30 @@ const config: Config = {
       },
       colors: {
         cream: {
-          DEFAULT: "#FBF7F2",
-          warm: "#F5ECE1",
-          deep: "#EBE0D2",
+          DEFAULT: "#FAF6F0",
+          warm: "#F2E9DD",
+          deep: "#E7DAC8",
         },
-        sand: {
-          DEFAULT: "#F3EAE0",
-          dark: "#E5D5C3",
-          accent: "#D4BEA7",
+        ink: {
+          DEFAULT: "#1C1E21",
+          soft: "#2B2E33",
+        },
+        espresso: {
+          DEFAULT: "#241914",
+          muted: "#5C473B",
+          light: "#8A7162",
         },
         terracotta: {
           DEFAULT: "#B83B24",
-          light: "#D15238",
-          dark: "#8F2A17",
+          dark: "#922C19",
         },
-        sun: {
+        amber: {
           DEFAULT: "#F2B84B",
-          light: "#F9D47E",
-          dark: "#C98A22",
+          deep: "#C88A1E",
         },
         botanical: {
           DEFAULT: "#1E6B38",
-          dark: "#144926",
-        },
-        charcoal: {
-          DEFAULT: "#1B1C20",
-          deep: "#121316",
-        },
-        espresso: {
-          DEFAULT: "#1E140E",
-          muted: "#5A4232",
-          light: "#85654E",
+          light: "#E8F3EC",
         },
       },
       keyframes: {
@@ -58,7 +51,7 @@ const config: Config = {
         },
       },
       animation: {
-        marquee: "marquee 32s linear infinite",
+        marquee: "marquee 34s linear infinite",
         "float-slow": "floatSlow 7s ease-in-out infinite",
       },
     },
